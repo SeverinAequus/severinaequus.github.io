@@ -12,13 +12,14 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install python-docx pypdf
 # check, then: cp /tmp/pdfout/*.pdf _extra/
 ```
 
-- **Fonts:** EB Garamond and Cormorant Garamond must be installed in
-  `~/.local/share/fonts`. Only variable fonts are on Google Fonts, so make static
-  instances with `fonttools varLib.instancer --update-name-table`. Cormorant at
-  weight 600 gives the "Cormorant Garamond SemiBold" family that the title uses.
-  This shell sets `XDG_DATA_HOME=$HOME`, so run
-  `XDG_DATA_HOME=~/.local/share fc-cache -f` after installing fonts. The script
-  sets that variable for soffice itself.
+- **Fonts:** EB Garamond and Cormorant Garamond must be installed. Static copies
+  and their OFL licenses are in `tools/fonts/`. Install them with
+  `cp tools/fonts/*.ttf ~/.local/share/fonts/ && XDG_DATA_HOME=~/.local/share fc-cache -f`.
+  This shell sets `XDG_DATA_HOME=$HOME`, which hides that folder from fontconfig;
+  the script sets the variable for soffice itself. The `.ttf` files are static
+  instances made with `fonttools varLib.instancer --update-name-table` from the
+  Google Fonts variable fonts. Cormorant at weight 600 gives the
+  "Cormorant Garamond SemiBold" family that the title uses.
 - **Verify:** `pdffonts` should list only the Garamond fonts, apart from rare glyphs
   they lack. `pdfinfo` should give 432 x 648 pts. Look at the rendered pages.
 - **Conventions chosen with the user:**
