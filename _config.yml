@@ -6,6 +6,8 @@ exclude:
   - README.md
   - TODO.md
   - deploy.ps1
+  - CLAUDE.md
+  - tools
 
 # Every subpage is a collection: a directory named _<name> holding an
 # index.html (the page itself) plus, for list pages, the documents it lists.
