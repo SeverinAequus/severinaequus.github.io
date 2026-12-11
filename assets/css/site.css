@@ -46,6 +46,16 @@
     radial-gradient(circle, rgba(255,240,120,0.7) 1px, rgba(255,240,120,0) 1.6px) 17px 17px / 34px 34px,
     linear-gradient(160deg, #FF5FC1 0%, #E14BFF 28%, #8F4BFF 52%, #4F7BFF 76%, #1FD6FF 100%);
 }
+.theme-other {
+  --bg: #241A11; --fg: #D9CFBC; --muted: #BFB39D; --heading: #EDE3CC;
+  --link: #E2C16B; --link-hi: #FFE3A1; --focus: #FFC765;
+  --brand: #EDE3CC; --nav-current: #FFE3A1; --nav-rule: #C9A24A;
+  --foot-bg: #0E0B08; --foot-fg: #8F836F; --foot-link: #E2C16B;
+  --row-rule: #4A3522; --leader: #6B5538; --ttl: #EDE3CC; --ttl-hi: #FFE3A1;
+  --filter-bg: #2A1F15; --filter-rule: #4A3522; --input-bg: #1A130C; --input-fg: #EDE3CC; --input-rule: #6B5538; --placeholder: #8F836F; --status: #A99C86;
+  --p-bg: #2E2117; --p-fg: #EDE3CC; --p-border: #4A3522; --p-hover: rgba(226,193,107,0.12); --play-bg: #C9A24A; --play-fg: #15110C; --p-radius: 4px; --accent: #E2C16B;
+  --page-bg: linear-gradient(#15110C, #241A11 30%, #2E2117);
+}
 .theme-athanore {
   --bg: #120A07; --fg: #E3CDB6; --muted: #B8957A; --heading: #F2DFC8;
   --link: #E8A15A; --link-hi: #FFC98A; --focus: #FF8A2A;
@@ -272,9 +282,10 @@ img { max-width: 100%; }
 .spine.s-media { width: 96px; height: 340px; background: linear-gradient(90deg, #CDBF9E, #EFE5CC 35%, #E3D6B6 70%, #BCAE8C); color: #5E4512; box-shadow: inset 0 18px 0 -12px #A8853A, inset 0 -18px 0 -12px #A8853A; font-size: 22px; }
 .spine.s-occult { width: 86px; height: 310px; background: linear-gradient(90deg, #0E0E10, #2A2A2E 40%, #1C1C1F 70%, #09090A); color: #C9CDD3; box-shadow: inset 0 18px 0 -12px #8D9198, inset 0 -18px 0 -12px #8D9198; font-size: 21px; }
 .spine.s-love { width: 90px; height: 326px; background: linear-gradient(90deg, #C8006E, #FF5FC1 35%, #E14BFF 70%, #8F4BFF); color: #FFFFFF; box-shadow: inset 0 18px 0 -12px #FFE14D, inset 0 -18px 0 -12px #1FD6FF; font-size: 21px; }
+.spine.s-other { width: 70px; height: 296px; background: linear-gradient(90deg, #3A2412, #7A5530 40%, #5E3F22 70%, #3A2412); color: #EBD3A8; box-shadow: inset 0 18px 0 -12px #B8913A, inset 0 -18px 0 -12px #B8913A; font-size: 19px; }
 .spine.s-bio { width: 78px; height: 280px; background: linear-gradient(90deg, #2A0E08, #6E2716 40%, #5A1E12 70%, #2A0E08); color: #F2C48A; box-shadow: inset 0 18px 0 -12px #C87533, inset 0 -18px 0 -12px #C87533; font-size: 20px; }
 .spine:hover { color: inherit; }
-.spine.s-media:hover { color: #5E4512; } .spine.s-occult:hover { color: #C9CDD3; } .spine.s-love:hover { color: #FFFFFF; } .spine.s-bio:hover { color: #F2C48A; }
+.spine.s-other:hover { color: #EBD3A8; } .spine.s-media:hover { color: #5E4512; } .spine.s-occult:hover { color: #C9CDD3; } .spine.s-love:hover { color: #FFFFFF; } .spine.s-bio:hover { color: #F2C48A; }
 .leaner { width: 60px; height: 250px; margin-left: 18px; background: linear-gradient(90deg, #4A3A28, #6B5538 50%, #3E3020); border-radius: 3px 3px 0 0; transform: rotate(-9deg); transform-origin: bottom left; }
 .shelf-key { flex: 1 1 340px; min-width: 0; display: grid; gap: 26px; margin: 0; }
 .shelf-key dt { font-family: 'Marcellus', serif; font-size: 22px; }
@@ -285,6 +296,7 @@ img { max-width: 100%; }
   .spine.s-media { width: 62px; height: 250px; font-size: 18px; }
   .spine.s-occult { width: 56px; height: 228px; font-size: 17px; }
   .spine.s-love { width: 58px; height: 240px; font-size: 17px; }
+  .spine.s-other { width: 48px; height: 218px; font-size: 15px; }
   .spine.s-bio { width: 52px; height: 206px; font-size: 16px; }
   .leaner { display: none; }
 }

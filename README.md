@@ -6,14 +6,14 @@ Source for [scientific-illuminism.org](https://scientific-illuminism.org/), the 
 
 | Path | What it is |
 | --- | --- |
-| `_home/`, `_books/`, `_media/`, `_occult/`, `_bio/`, `_extra/` | The subpages. Each one is a Jekyll collection: a directory named `_<name>` with an `index.html`, published at `/<name>/` (the home page at `/`). |
+| `_home/`, `_books/`, `_media/`, `_occult/`, `_extra/`, `_other/`, `_bio/` | The subpages. Each one is a Jekyll collection: a directory named `_<name>` with an `index.html`, published at `/<name>/` (the home page at `/`). |
 | `_layouts/default.html` | The frame around every page: the header and menu, the license footer, the page-transition veil, and the page's theme. |
-| `_layouts/list.html` | The shared layout for list subpages (Media, Occult, Relationship, Autobiography). |
+| `_layouts/list.html` | The shared layout for list subpages (Media, Occult, Relationship, Other, Autobiography). |
 | `_includes/` | Page decorations (the Relationship page's hearts and unicorn, the Autobiography page's embers) and the 3D spine of Liber Luminis on the home page. |
-| `_data/occult.yml` | Which essays in `_extra/` are listed on the Occult page instead of the Relationship page. |
+| `_data/occult.yml`, `_data/other.yml` | Which essays in `_extra/` are listed on the Occult and Other pages instead of the Relationship page. |
 | `assets/js/entry-list.js` | Browser-side behavior for list subpages: the filter box, copy-link buttons, and the Listen/Watch players. |
 | `assets/js/site.js` | Behavior on every page: the fade between pages, the home page candle, the unicorn. |
-| `assets/css/site.css` | The whole look: one theme per page (`home`, `media`, `occult`, `love`, `athanore`), list entries, players, and the home page. |
+| `assets/css/site.css` | The whole look: one theme per page (`home`, `media`, `occult`, `love`, `other`, `athanore`), list entries, players, and the home page. |
 | `assets/img/` | Book covers, the candle, and the Liber Luminis spine. |
 | `player.html` | Stand-alone page that plays an essay's video or audio (`?type=video\|audio&src=…&title=…`). List pages now play media inline; this page stays so links shared before keep working. |
 | `deploy.ps1` | Copies an essay's documents into its subpage directory and uploads its media to that subpage's GitHub release (see below). Not published to the site. |
@@ -30,7 +30,7 @@ nav_title: Media            # menu label (defaults to title)
 nav_order: 3                # position in the menu; leave out to keep the page out of the menu
 permalink: /media/          # URL
 layout: list                # only for list subpages
-theme: media                # home, media, occult, love or athanore
+theme: media                # home, media, occult, love, other or athanore
 summary: Excerpts from …    # one line shown under "On This Site" on the home page
 ---
 ```
@@ -47,9 +47,9 @@ A subpage with `layout: list` lists every `.md`, `.pdf`, and `.txt` file in its 
 - The filter box at the top matches titles. Every word typed must appear in the title.
 - A list page can also set `order` (base names to list first, in that order), `titles` (a title to show instead of the file name), `noun`, `list_title` and `filter: false`. See the comment at the top of `_layouts/list.html`.
 
-### Occult and Relationship essays
+### Occult, Relationship and Other essays
 
-Both pages list essays from `_extra/`, and their media comes from the `extra` release. `_data/occult.yml` names the essays that go on the Occult page (`/occult/`); every other essay in `_extra/` is on the Relationship page (`/extra/`). To move an essay, add or remove its base name there. Old `/extra/#essay` links to an occult essay are sent on to `/occult/#essay`.
+All three pages list essays from `_extra/`, and their media comes from the `extra` release. `_data/occult.yml` names the essays that go on the Occult page (`/occult/`), and `_data/other.yml` those on the Other page (`/other/`); every other essay in `_extra/` is on the Relationship page (`/extra/`). To move an essay, add or remove its base name in those files. Old `/extra/#essay` links to an essay that moved are sent on to its new page.
 
 ### File naming
 

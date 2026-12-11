@@ -18,12 +18,12 @@
   //
   // Essays that moved to another page: send old #links there.
   //
-  const movedTo = list.dataset.movedTo;
-  if (movedTo && window.location.hash) {
+  // data-moved is "<id>=<page> <id>=<page> …".
+  if (list.dataset.moved && window.location.hash) {
     const id = window.location.hash.slice(1).replace(/^(listen|watch)-/, '');
-    const moved = (list.dataset.movedIds || '').split(' ');
-    if (moved.includes(id)) {
-      window.location.replace(movedTo + window.location.hash);
+    const moved = new Map(list.dataset.moved.trim().split(/\s+/).map(pair => pair.split('=')));
+    if (moved.has(id)) {
+      window.location.replace(moved.get(id) + window.location.hash);
       return;
     }
   }
