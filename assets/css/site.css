@@ -1,7 +1,7 @@
 /*
   Scientific Illuminism: the scriptorium at night.
   One stylesheet for every page. Each page picks a theme with `theme:` in its
-  front matter (home, media, occult, love, athanore); the theme sets the colour
+  front matter (home, media, occult, love, other, athanore); the theme sets the colour
   variables below and a few page-specific decorations.
 */
 
@@ -47,14 +47,14 @@
     linear-gradient(160deg, #FF5FC1 0%, #E14BFF 28%, #8F4BFF 52%, #4F7BFF 76%, #1FD6FF 100%);
 }
 .theme-other {
-  --bg: #241A11; --fg: #D9CFBC; --muted: #BFB39D; --heading: #EDE3CC;
-  --link: #E2C16B; --link-hi: #FFE3A1; --focus: #FFC765;
-  --brand: #EDE3CC; --nav-current: #FFE3A1; --nav-rule: #C9A24A;
-  --foot-bg: #0E0B08; --foot-fg: #8F836F; --foot-link: #E2C16B;
-  --row-rule: #4A3522; --leader: #6B5538; --ttl: #EDE3CC; --ttl-hi: #FFE3A1;
-  --filter-bg: #2A1F15; --filter-rule: #4A3522; --input-bg: #1A130C; --input-fg: #EDE3CC; --input-rule: #6B5538; --placeholder: #8F836F; --status: #A99C86;
-  --p-bg: #2E2117; --p-fg: #EDE3CC; --p-border: #4A3522; --p-hover: rgba(226,193,107,0.12); --play-bg: #C9A24A; --play-fg: #15110C; --p-radius: 4px; --accent: #E2C16B;
-  --page-bg: linear-gradient(#15110C, #241A11 30%, #2E2117);
+  --bg: #4A1D8C; --fg: #2A1450; --muted: #573A85; --heading: #2A0F55;
+  --link: #6A32B8; --link-hi: #2A0F55; --focus: #8A4FFF;
+  --brand: #2A0F55; --nav-current: #2A0F55; --nav-rule: #7B4FC0;
+  --foot-bg: #2E1060; --foot-fg: #CDBEEB; --foot-link: #E9DDFF;
+  --row-rule: #E6DCF6; --leader: #B9A3DE; --ttl: #2A1450; --ttl-hi: #6A32B8;
+  --filter-bg: #F5F0FD; --filter-rule: #D9CCF2; --input-bg: #FFFFFF; --input-fg: #2A1450; --input-rule: #B9A3DE; --placeholder: #7E6AA3; --status: #573A85;
+  --p-bg: #F5F0FD; --p-fg: #2A1450; --p-border: #D9CCF2; --p-hover: rgba(106,50,184,0.12); --play-bg: #5B2A9E; --play-fg: #FFFFFF; --p-radius: 4px; --accent: #6A32B8;
+  --page-bg: linear-gradient(180deg, #F1ECFB 0%, #DCD0F3 28%, #A385D6 62%, #5E2FA3 86%, #4A1D8C 100%);
 }
 .theme-athanore {
   --bg: #120A07; --fg: #E3CDB6; --muted: #B8957A; --heading: #F2DFC8;
@@ -164,6 +164,15 @@ img { max-width: 100%; }
 .seek { flex: 1 1 160px; min-width: 0; height: 24px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .ptime { font-size: 15px; font-style: normal; font-variant-numeric: tabular-nums; min-width: 3.4em; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .player, .vwrap { animation: none; } }
+
+/* ------------------------------------------------------------------ other essays page */
+
+/* Lavender at the top deepens to royal purple at the foot; the list sits on a
+   pale panel so it reads the whole way down. */
+.theme-other .list-wrap { padding: 8px 32px 28px; background: #FBF9FF; border-radius: 6px; box-shadow: 0 24px 60px rgba(46,16,96,0.30); }
+.theme-other .entry-help { color: #F3EDFF; }
+.theme-other .entry-help a { color: #FFFFFF; text-decoration: underline; }
+@media (max-width: 600px) { .theme-other .list-wrap { padding: 4px 18px 20px; } }
 
 /* ------------------------------------------------------------------ relationship page */
 
