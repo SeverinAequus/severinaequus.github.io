@@ -109,7 +109,7 @@ layout: default
   {%- endif %}
   {%- if page.filter != false %}
   <div class="entry-filter">
-    <label for="entry-filter-input">{{ page.filter_label | default: "Find an essay" }}</label>
+    <label for="entry-filter-input">{{ page.filter_label | default: "Search" }}</label>
     <input id="entry-filter-input" type="search" placeholder="Type part of a title" autocomplete="off" spellcheck="false">
     <p class="entry-status" aria-live="polite" data-noun="{{ noun }}">{{ count }} {{ noun }}</p>
   </div>
