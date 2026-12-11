@@ -51,10 +51,10 @@
   --link: #6A32B8; --link-hi: #2A0F55; --focus: #8A4FFF;
   --brand: #2A0F55; --nav-current: #2A0F55; --nav-rule: #7B4FC0;
   --foot-bg: #2E1060; --foot-fg: #CDBEEB; --foot-link: #E9DDFF;
-  --row-rule: #E6DCF6; --leader: #B9A3DE; --ttl: #2A1450; --ttl-hi: #6A32B8;
+  --row-rule: rgba(42,20,80,0.14); --leader: #9A80CC; --ttl: #2A1450; --ttl-hi: #6A32B8;
   --filter-bg: #F5F0FD; --filter-rule: #D9CCF2; --input-bg: #FFFFFF; --input-fg: #2A1450; --input-rule: #B9A3DE; --placeholder: #7E6AA3; --status: #573A85;
   --p-bg: #F5F0FD; --p-fg: #2A1450; --p-border: #D9CCF2; --p-hover: rgba(106,50,184,0.12); --play-bg: #5B2A9E; --play-fg: #FFFFFF; --p-radius: 4px; --accent: #6A32B8;
-  --page-bg: linear-gradient(180deg, #F1ECFB 0%, #DCD0F3 28%, #A385D6 62%, #5E2FA3 86%, #4A1D8C 100%);
+  --page-bg: linear-gradient(to top, #4A1D8C 0, #5B2A9E 140px, #8462C6 230px, #B39BDF 300px, #C9B6EC 350px, #D5C7F0 450px, #F1ECFB 100%);
 }
 .theme-athanore {
   --bg: #120A07; --fg: #E3CDB6; --muted: #B8957A; --heading: #F2DFC8;
@@ -167,12 +167,10 @@ img { max-width: 100%; }
 
 /* ------------------------------------------------------------------ other essays page */
 
-/* Lavender at the top deepens to royal purple at the foot; the list sits on a
-   pale panel so it reads the whole way down. */
-.theme-other .list-wrap { padding: 8px 32px 28px; background: #FBF9FF; border-radius: 6px; box-shadow: 0 24px 60px rgba(46,16,96,0.30); }
-.theme-other .entry-help { color: #F3EDFF; }
-.theme-other .entry-help a { color: #FFFFFF; text-decoration: underline; }
-@media (max-width: 600px) { .theme-other .list-wrap { padding: 4px 18px 20px; } }
+/* Lavender deepens slowly down the page, then turns royal purple in the
+   space below the list, so dark text stays readable everywhere. The gradient
+   is measured from the bottom, so it holds when a search shortens the list. */
+.theme-other .list-page { padding-bottom: 220px; }
 
 /* ------------------------------------------------------------------ relationship page */
 
