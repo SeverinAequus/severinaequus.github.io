@@ -306,6 +306,10 @@ img { max-width: 100%; }
 .oracle svg { flex: 0 0 auto; }
 .oracle .copy { flex: 1 1 480px; min-width: 0; }
 .oracle p { margin: 0 0 28px; max-width: 56ch; }
+.ai-statement { padding: 0 5vw 100px; background: #2E2117; }
+.ai-statement .inner { text-align: right; }
+.ai-statement .section-title { font-size: 30px; }
+.ai-statement p { margin: 0 0 0 auto; max-width: 60ch; color: #BFB39D; font-size: 18px; }
 .oracle .cta { display: inline-block; padding: 14px 30px; border: 1px solid #C9A24A; border-radius: 2px; color: #F1D58A; font-family: 'Marcellus', serif; font-size: 19px; letter-spacing: 0.03em; }
 
 /* ------------------------------------------------------------------ prose pages (Books, Web Page essays) */
