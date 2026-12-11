@@ -84,7 +84,7 @@ img { max-width: 100%; }
 /* ------------------------------------------------------------------ header */
 
 .site-header { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 40px; padding: 28px 5vw; }
-.site-title { font-family: 'Marcellus', serif; font-size: 26px; letter-spacing: 0.04em; color: var(--brand); }
+.site-title { font-family: 'Pinyon Script', 'Marcellus', cursive; font-size: 38px; line-height: 1; letter-spacing: 0; color: var(--brand); }
 .site-title:hover { color: var(--brand); }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; padding: 0; list-style: none; font-size: 18px; }
 .site-nav a[aria-current="page"] { color: var(--nav-current); border-bottom: 1px solid var(--nav-rule); }
