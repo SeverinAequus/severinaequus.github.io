@@ -239,7 +239,7 @@ img { max-width: 100%; }
 .lectern.luminis .book3d { transform: translateX(16%) rotateY(38deg); transform-origin: left center; }
 .lectern.umbrae .book3d { transform: translateX(-16%) rotateY(-38deg); transform-origin: right center; }
 .cover { position: relative; overflow: hidden; }
-.cover img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.cover img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
 .cover .tint, .shade { position: absolute; inset: 0; transition: opacity 1.2s ease; opacity: .6; }
 .snuffed .cover .tint, .snuffed .shade { opacity: 1; }
 .spine3d { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
