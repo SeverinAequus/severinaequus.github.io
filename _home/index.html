@@ -1,72 +1,110 @@
 ---
 title: Home
+nav_title: The Libri
+nav_href: /#libri
 nav_order: 1
 permalink: /
+theme: home
 ---
-{%- assign nav_pages = "" | split: "" -%}
-{%- for c in site.collections -%}
-  {%- for d in c.docs -%}
-    {%- if d.nav_order and d.url != page.url -%}{%- assign nav_pages = nav_pages | push: d -%}{%- endif -%}
-  {%- endfor -%}
-{%- endfor -%}
-{%- assign nav_pages = nav_pages | sort: "nav_order" -%}
+<section class="libri" id="libri" aria-label="The Libri">
+  <div class="glow" aria-hidden="true"></div>
 
-<h1 class="page-title">Severin Aequus</h1>
+  <div class="desk">
+    <article class="lectern luminis">
+      <div class="persp">
+        <div class="book3d">
+          {% include luminis-spine.html %}
+          <div class="cover" style="border-radius: 2px 6px 6px 2px; box-shadow: 26px 30px 50px rgba(0,0,0,0.7)">
+            <img src="{{ '/assets/img/liber-luminis.jpg' | relative_url }}" alt="Liber Luminis: a gold-embossed vellum cover with the A.A. seal" width="640" height="960">
+            <div class="tint" aria-hidden="true" style="background: linear-gradient(90deg, rgba(10,8,5,0.55), rgba(10,8,5,0) 60%, rgba(255,200,110,0.18))"></div>
+          </div>
+        </div>
+      </div>
+      <h2 style="color: #F1D58A">Liber Luminis</h2>
+      <p class="blurb">Builds the framework: the questions initiates have early on, and exactly what it takes to become an Adept.</p>
+      <p class="buy">
+        <a href="https://www.amazon.com/gp/product/B0GGJQPG1T">Buy on Amazon</a>
+        <a href="https://www.amazon.com/dp/products/B0GJR5YV9T" hreflang="es">En español</a>
+        <a href="https://www.goodreads.com/book/show/246531717-liber-luminis">Goodreads</a>
+      </p>
+    </article>
 
-<p class="lede">
-  Technical and social ethicist just trying to make the world a somewhat more tolerable nightmare.
-</p>
+    <div class="candle-stand">
+      <button type="button" class="candle-btn" aria-pressed="true" aria-label="Snuff the candle" title="Snuff the candle">
+        <span class="candle" aria-hidden="true">
+          <span class="halo"></span>
+          <img class="wax" src="{{ '/assets/img/candle.png' | relative_url }}" alt="" width="87" height="378">
+          <img class="flame" src="{{ '/assets/img/candle-flame.png' | relative_url }}" alt="" width="87" height="378">
+          <svg class="smoke-wisp" viewBox="0 0 30 90" width="30" height="90"><defs><filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.3"/></filter></defs><path class="smoke" d="M15 88 C8 76 23 66 14 54 C7 44 21 34 13 20 C9 13 14 6 12 0" fill="none" stroke="rgba(205,196,184,0.5)" stroke-width="2.2" stroke-linecap="round" filter="url(#haze)"/></svg>
+        </span>
+      </button>
+      <p class="candle-hint">Snuff the candle</p>
+    </div>
 
-<h2>The Books</h2>
+    <article class="lectern umbrae">
+      <div class="persp">
+        <div class="book3d">
+          <div class="cover" style="border-radius: 6px 2px 2px 6px; box-shadow: -26px 30px 50px rgba(0,0,0,0.75)">
+            <img src="{{ '/assets/img/liber-umbrae.jpg' | relative_url }}" alt="Liber Umbrae: a black leather cover with the A.A. seal in silver" width="640" height="960">
+            <div class="tint" aria-hidden="true" style="background: linear-gradient(270deg, rgba(5,5,6,0.6), rgba(5,5,6,0) 60%, rgba(255,200,110,0.14))"></div>
+          </div>
+          <div class="page-edge" aria-hidden="true"><div class="leaves"></div><span class="shade"></span></div>
+        </div>
+      </div>
+      <h2 style="color: #D3D6DB">Liber Umbrae</h2>
+      <p class="blurb">Turns that framework on the difficult questions, with the autobiographical subplot in full force.</p>
+      <p class="buy">
+        <a href="https://www.amazon.com/gp/product/B0GFXZ8C6K">Buy on Amazon</a>
+        <a href="https://www.amazon.com/dp/product/B0GJQWX8TJ" hreflang="es">En español</a>
+        <a href="https://www.goodreads.com/book/show/246517883-liber-umbrae">Goodreads</a>
+      </p>
+    </article>
+  </div>
 
-<div class="cards">
-  <section class="card">
-    <h3>Liber Luminis</h3>
-    <p>Builds the framework: the less-discussed questions initiates have early on, and exactly what it takes to become an Adept.</p>
-    <p class="card-links">
-      <a href="https://www.amazon.com/gp/product/B0GGJQPG1T">English</a>
-      <a href="https://www.amazon.com/dp/products/B0GJR5YV9T">Español</a>
-      <a href="https://www.goodreads.com/book/show/246531717-liber-luminis">Goodreads</a>
-    </p>
-  </section>
-  <section class="card">
-    <h3>Liber Umbrae</h3>
-    <p>Uses that framework on the difficult questions, with the autobiographical subplot in full force.</p>
-    <p class="card-links">
-      <a href="https://www.amazon.com/gp/product/B0GFXZ8C6K">English</a>
-      <a href="https://www.amazon.com/dp/product/B0GJQWX8TJ">Español</a>
-      <a href="https://www.goodreads.com/book/show/246517883-liber-umbrae">Goodreads</a>
-    </p>
-  </section>
-</div>
+  <p class="motto">Technical and social ethicist, just trying to make the world a somewhat more tolerable nightmare.</p>
+  <p class="series">
+    <a href="https://www.amazon.com/dp/B0GGJ1W3NF">The whole series on Amazon</a>
+    <a href="{{ '/books/' | relative_url }}">More about the books</a>
+  </p>
+</section>
 
-<p class="more-links">
-  <a href="{{ '/books/' | relative_url }}">More about the books</a>
-  <a href="https://www.amazon.com/dp/B0GGJ1W3NF">The entire series on Amazon</a>
-</p>
+<section class="shelf-section" aria-labelledby="free">
+  <div class="inner">
+    <h2 class="section-title" id="free">Free to read, by candlelight</h2>
+    <p class="section-lede">Excerpts from the books, essays that haven't found a binding yet, and the stories behind them. Pull a volume off the shelf.</p>
 
-<h2>Occult AI Explorer</h2>
+    <div class="shelf-row">
+      <div class="shelf">
+        <a class="spine s-media" href="{{ '/media/' | relative_url }}"><span>Excerpts &amp; Media</span></a>
+        <a class="spine s-occult" href="{{ '/occult/' | relative_url }}"><span>Occult Essays</span></a>
+        <a class="spine s-love" href="{{ '/extra/' | relative_url }}"><span>Relationship Essays</span></a>
+        <a class="spine s-bio" href="{{ '/bio/' | relative_url }}"><span>Autobiography</span></a>
+        <span class="leaner" aria-hidden="true"></span>
+      </div>
 
-<p>
-  A free Google Notebook with an AI expert on my philosophy, built from both books and their supplements.
-  Use it as a personal initiation checkpoint: share where you are on your journey, ask questions,
-  and get advice on next steps.
-</p>
-<p class="more-links">
-  <a href="https://notebook.google.com/notebook/b39c086a-fe53-40c4-af91-d343043a37ea" target="_blank" rel="noopener noreferrer">Open the Occult AI Explorer</a>
-</p>
+      <dl class="shelf-key">
+        <div><dt style="color: #EFE5CC"><a href="{{ '/media/' | relative_url }}">Excerpts &amp; Media</a></dt><dd>Passages from the Libri, most with a podcast, some with an explainer video.</dd></div>
+        <div><dt style="color: #C9CDD3"><a href="{{ '/occult/' | relative_url }}">Occult Essays</a></dt><dd>Essays on the Great Work that live outside the Libri.</dd></div>
+        <div><dt style="color: #FF8AD8"><a href="{{ '/extra/' | relative_url }}">Relationship Essays</a></dt><dd>Love, sex and commitment, from a book on its way.</dd></div>
+        <div><dt style="color: #F2C48A"><a href="{{ '/bio/' | relative_url }}">Autobiography</a></dt><dd>Chapters from Spiritus in Athanore, the autobiography on its way.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-<h2>On This Site</h2>
-
-<ul class="site-map">
-  {%- for d in nav_pages %}
-  <li><a href="{{ d.url | relative_url }}">{{ d.nav_title | default: d.title }}</a>{% if d.summary %}: {{ d.summary }}{% endif %}</li>
-  {%- endfor %}
-</ul>
-
-<h2>Find Me Elsewhere</h2>
-
-<ul class="site-map">
-  <li><a href="https://www.goodreads.com/author/show/67711775.Severin_Aequus">Goodreads author profile</a></li>
-  <li><a href="https://linktr.ee/severin_aequus">LinkTree</a>: every link in one place</li>
-</ul>
+<section class="oracle" aria-labelledby="oracle">
+  <div class="inner">
+    <svg aria-hidden="true" viewBox="0 0 200 200" width="180" height="180">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#C9A24A" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#C9A24A" stroke-width="0.8"/>
+      <path d="M100 22 L133.8 170.3 L39 51.4 L176 117.4 L24 117.4 L161 51.4 L66.2 170.3 Z" fill="none" stroke="#E2C16B" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="98" rx="11" ry="22" fill="none" stroke="#FFC765" stroke-width="2"/>
+      <circle cx="100" cy="98" r="3" fill="#FFC765"/>
+    </svg>
+    <div class="copy">
+      <h2 class="section-title" id="oracle">Consult the Occult AI Explorer</h2>
+      <p>A free notebook that has read both Libri and their supplements. Tell it where you are on the path, ask what you're stuck on, and get advice on your next step.</p>
+      <a class="cta" href="https://notebook.google.com/notebook/b39c086a-fe53-40c4-af91-d343043a37ea" target="_blank" rel="noopener noreferrer">Open the Explorer</a>
+    </div>
+  </div>
+</section>

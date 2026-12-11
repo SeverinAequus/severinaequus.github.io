@@ -12,11 +12,14 @@ exclude:
 # Every subpage is a collection: a directory named _<name> holding an
 # index.html (the page itself) plus, for list pages, the documents it lists.
 # The release whose tag is <name> supplies an entry's video and podcast files.
+# The Occult page is the exception: it lists essays from _extra (see
+# _occult/index.html and _data/occult.yml).
 # Adding a subpage means adding its directory and one line here.
 collections:
   home:  { output: true }
   books: { output: true }
   media: { output: true }
+  occult: { output: true }
   bio:   { output: true }
   extra: { output: true }
 

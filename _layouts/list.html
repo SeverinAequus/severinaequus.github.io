@@ -2,101 +2,137 @@
 layout: default
 ---
 {%- comment -%}
-  Shared layout for list subpages. It lists the .md, .pdf and .txt files in
-  this page's collection directory (_<name>/), one entry per base name, sorted
-  by title when the site is built. When several formats share a base name,
-  only the best one is linked: .md ([Web Page]), then .pdf, then .txt. Essays
-  start as .txt and get converted later, so an older format is stale.
-  In the browser, entry-list.js adds the filter box, the copy-link buttons and
-  any .mp4/.m4a with the same base name from the GitHub release tagged <name>.
+  Shared layout for list pages. It lists the .md, .pdf and .txt files in a
+  collection directory, one entry per base name, when the site is built. When
+  several formats share a base name, only the best one is linked: .md (opens
+  as a page here), then .pdf, then .txt.
 
-  Records are "<sort key> <base>|<rank><ext>|<url>". The sort key has its
-  spaces replaced by "!" so the space after it sorts before any title
-  character, which keeps "Gnosticism" ahead of "Gnosticism for Dummies".
-  <rank> (1 = .md, 2 = .pdf, 3 = .txt) puts each essay's best format first.
+  Front matter (all optional):
+    source:     collection whose files are listed (default: this page's own)
+    release:    GitHub release tag holding the .mp4/.m4a files (default: source)
+    only:       name of a _data list of base names; list only those
+    except:     name of a _data list of base names; list all but those
+    moved_to:   with except, the page those essays now live on; old #links to
+                them on this page are sent there
+    order:      base names to list first, in this order; the rest follow by title
+    titles:     base name -> title to show, where the file name won't do
+    noun:       what the entries are, plural (default "essays")
+    list_title: heading above the list
+    filter:     false to leave out the filter box
+
+  In the browser, entry-list.js adds the filter, copy-link buttons, and the
+  Listen/Watch players for any .m4a/.mp4 in the release with the same name.
+
+  Records are "<sort key> <base>|<rank><ext>|<url>". Ordered entries sort
+  first ("0" + position); the rest sort by title ("1" + title, spaces as "!"
+  so "Gnosticism" comes before "Gnosticism for Dummies").
 {%- endcomment -%}
-{%- assign coll = site.collections | where: "label", page.collection | first -%}
+{%- assign source = page.source | default: page.collection -%}
+{%- assign release = page.release | default: source -%}
+{%- assign coll = site.collections | where: "label", source | first -%}
+{%- assign only = nil -%}{%- if page.only -%}{%- assign only = site.data[page.only] -%}{%- endif -%}
+{%- assign except = nil -%}{%- if page.except -%}{%- assign except = site.data[page.except] -%}{%- endif -%}
+{%- assign order = page.order -%}{%- unless order -%}{%- assign order = "" | split: "" -%}{%- endunless -%}
+{%- assign noun = page.noun | default: "essays" -%}
 {%- assign records = "" | split: "" -%}
 
+{%- assign lines = "" | split: "" -%}
 {%- for f in coll.files -%}
   {%- assign ext = f.extname | downcase -%}
   {%- if ext == ".pdf" or ext == ".txt" -%}
     {%- assign base_len = f.name.size | minus: f.extname.size -%}
     {%- assign base = f.name | slice: 0, base_len -%}
-    {%- assign key = base | replace: "_", " " | downcase | replace: " ", "!" -%}
     {%- if ext == ".pdf" -%}{%- assign rank = "2" -%}{%- else -%}{%- assign rank = "3" -%}{%- endif -%}
-    {%- capture rec -%}{{ key }} {{ base }}|{{ rank }}{{ ext }}|/{{ coll.label }}/{{ f.name }}{%- endcapture -%}
-    {%- assign records = records | push: rec -%}
+    {%- capture line -%}{{ base }}|{{ rank }}{{ ext }}|/{{ coll.label }}/{{ f.name }}{%- endcapture -%}
+    {%- assign lines = lines | push: line -%}
   {%- endif -%}
 {%- endfor -%}
-
-{%- comment -%} Jekyll renders a .md file as a page, so it is a document, not a file. {%- endcomment -%}
 {%- for d in coll.docs -%}
   {%- assign name = d.path | split: "/" | last -%}
   {%- assign ext = name | slice: -3, 3 | downcase -%}
   {%- if ext == ".md" and d.url != page.url -%}
     {%- assign base_len = name.size | minus: 3 -%}
     {%- assign base = name | slice: 0, base_len -%}
-    {%- assign key = base | replace: "_", " " | downcase | replace: " ", "!" -%}
-    {%- capture rec -%}{{ key }} {{ base }}|1.md|{{ d.url }}{%- endcapture -%}
-    {%- assign records = records | push: rec -%}
+    {%- capture line -%}{{ base }}|1.md|{{ d.url }}{%- endcapture -%}
+    {%- assign lines = lines | push: line -%}
   {%- endif -%}
 {%- endfor -%}
 
+{%- for line in lines -%}
+  {%- assign line = line | strip -%}
+  {%- if line == "" -%}{%- continue -%}{%- endif -%}
+  {%- assign base = line | split: "|" | first -%}
+  {%- if only and only contains base -%}{%- else -%}{%- if only -%}{%- continue -%}{%- endif -%}{%- endif -%}
+  {%- if except and except contains base -%}{%- continue -%}{%- endif -%}
+  {%- assign key = "" -%}
+  {%- for o in order -%}
+    {%- if o == base -%}{%- assign pos = forloop.index | prepend: "000" | slice: -3, 3 -%}{%- assign key = "0" | append: pos -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if key == "" -%}{%- assign key = base | replace: "_", " " | downcase | replace: " ", "!" | prepend: "1" -%}{%- endif -%}
+  {%- assign rec = key | append: " " | append: line -%}
+  {%- assign records = records | push: rec -%}
+{%- endfor -%}
+
 {%- assign records = records | sort -%}
-{%- assign has_md = false -%}{%- assign has_pdf = false -%}{%- assign has_txt = false -%}
+{%- assign count = 0 -%}{%- assign has_md = false -%}{%- assign has_pdf = false -%}{%- assign has_txt = false -%}
 {%- assign prev = "" -%}
 {%- capture entries -%}
 {%- for r in records -%}
   {%- assign k = r | split: " " | first -%}
   {%- if k != prev -%}
     {%- assign prev = k -%}
+    {%- assign count = count | plus: 1 -%}
     {%- assign fields = r | remove_first: k | remove_first: " " | split: "|" -%}
     {%- assign base = fields[0] -%}{%- assign ext = fields[1] | slice: 1, 4 -%}{%- assign url = fields[2] | relative_url -%}
-    {%- assign title = base | replace: "_", " " -%}
-    {%- assign id = base | slugify %}
-  <div class="entry" id="{{ id }}" data-base="{{ base | escape }}">
-    <h3><a class="entry-anchor" href="#{{ id }}">{{ title | escape }}</a><button type="button" class="entry-copy" title="Copy link to this essay" aria-label="Copy link to {{ title | escape }}" hidden><svg viewBox="0 0 24 24" width="0.8em" height="0.8em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></h3>
-    <div class="entry-links">
-    {%- case ext -%}
-      {%- when ".md" -%}{%- assign has_md = true %}
-      <a href="{{ url }}">[Web Page]</a>
-      {%- when ".pdf" -%}{%- assign has_pdf = true %}
-      <a href="{{ url }}" target="_blank" rel="noopener">[PDF]</a>
-      {%- when ".txt" -%}{%- assign has_txt = true %}
-      <a href="{{ url }}" target="_blank" rel="noopener">[TXT]</a>
-    {%- endcase %}
+    {%- assign title = page.titles[base] | default: base | replace: "_", " " -%}
+    {%- assign id = base | slugify -%}
+    {%- if ext == ".md" -%}{%- assign has_md = true -%}{%- assign tgt = "" -%}
+    {%- else -%}{%- if ext == ".pdf" -%}{%- assign has_pdf = true -%}{%- else -%}{%- assign has_txt = true -%}{%- endif -%}{%- assign tgt = ' target="_blank" rel="noopener"' -%}{%- endif %}
+  <li class="entry" id="{{ id }}" data-base="{{ base | escape }}">
+    <div class="entry-head">
+      <a class="entry-title" href="{{ url }}"{{ tgt }}>{{ title | escape }}</a>
+      <button type="button" class="entry-copy" title="Copy link to this essay" aria-label="Copy link to {{ title | escape }}" hidden><svg viewBox="0 0 24 24" width="0.8em" height="0.8em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+      <span class="entry-leader" aria-hidden="true"></span>
+      <span class="entry-actions"><a href="{{ url }}"{{ tgt }}>Read</a></span>
     </div>
-  </div>
+  </li>
   {%- endif -%}
 {%- endfor -%}
-{%- endcapture %}
+{%- endcapture -%}
 
+<div class="list-page">
 {{ content }}
 
-<p class="entry-help">
-  {%- if has_md %}
-  Web Page links open the essay as a page on this site.<br>
+<div class="list-wrap">
+  {%- if page.list_title %}
+  <h2 class="list-title" id="list-title">{{ page.list_title }}</h2>
   {%- endif %}
-  {%- if has_pdf %}
-  PDF links will open in a new tab and attempt to invoke your browser's PDF reader extension, if configured.<br>
+  {%- if page.filter != false %}
+  <div class="entry-filter">
+    <label for="entry-filter-input">{{ page.filter_label | default: "Find an essay" }}</label>
+    <input id="entry-filter-input" type="search" placeholder="Type part of a title" autocomplete="off" spellcheck="false">
+    <p class="entry-status" aria-live="polite" data-noun="{{ noun }}">{{ count }} {{ noun }}</p>
+  </div>
+  {%- else %}
+  <p class="entry-status" data-noun="{{ noun }}">{{ count }} {{ noun }}</p>
   {%- endif %}
-  {%- if has_txt %}
-  TXT links will open as plain text in a new tab.<br>
-  {%- endif %}
-  Video and audio links will open in a new tab and play using your browser's native media player.<br>
-  If Safari isn't working, use Chrome.
-</p>
-
-<div class="entry-filter" hidden>
-  <label for="entry-filter-input">Filter by title</label>
-  <input id="entry-filter-input" type="search" placeholder="Filter by title…" autocomplete="off" spellcheck="false">
-  <p class="entry-filter-status" aria-live="polite"></p>
+  <ol class="entry-list" data-repo="{{ site.repository }}" data-release="{{ release }}"
+      {%- if page.moved_to and except %} data-moved-to="{{ page.moved_to | relative_url }}" data-moved-ids="{% for b in except %}{{ b | slugify }}{% unless forloop.last %} {% endunless %}{% endfor %}"{% endif %}>
+{{ entries }}
+  </ol>
+  <p class="entry-empty" hidden>No titles match. Try fewer letters.</p>
 </div>
 
-<div class="entry-list" data-repo="{{ site.repository }}" data-release="{{ page.collection }}">
-{{ entries }}
-  <p class="entry-empty" hidden>No titles match your filter.</p>
+<p class="entry-help">
+  {%- if has_pdf and has_txt == false and has_md == false %}
+  Read opens the {{ page.noun_one | default: "essay" }} as a PDF in a new tab.
+  {%- elsif has_md and has_pdf == false and has_txt == false %}
+  Read opens the {{ page.noun_one | default: "essay" }} as a page on this site.
+  {%- else %}
+  Read opens the {{ page.noun_one | default: "essay" }} in a new tab{% if has_md %}, or as a page on this site{% endif %}.
+  {%- endif %}
+  Listen and Watch play right here, under the title.
+</p>
 </div>
 
 <script src="{{ '/assets/js/entry-list.js' | relative_url }}" defer></script>
