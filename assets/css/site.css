@@ -283,6 +283,9 @@ img { max-width: 100%; }
 
 .motto { position: relative; max-width: 30ch; margin: 88px auto 0; text-align: center; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.3; font-style: italic; color: #EDE3CC; }
 .series { position: relative; margin: 22px auto 0; text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; }
+/* A quiet line about where book proceeds go: findable, not a call to action. */
+.proceeds { position: relative; max-width: 46ch; margin: 18px auto 0; text-align: center; font-size: 16px; font-style: italic; line-height: 1.5; color: var(--muted); }
+.prose .proceeds { margin-top: 56px; }
 
 .shelf-section { position: relative; padding: 120px 5vw 40px; background: linear-gradient(#15110C, #241A11 30%, #2E2117); }
 .inner { max-width: 1100px; margin: 0 auto; }
