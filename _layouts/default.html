@@ -14,7 +14,6 @@
   Every page picks a theme in its front matter (home, media, occult, love,
   athanore); it sets the colours and decorations in site.css.
   The menu lists every collection document that sets nav_order, sorted by it.
-  nav_href overrides where its menu link goes (the home page's "The Libri").
 {%- endcomment -%}
 {%- assign theme = page.theme | default: "home" -%}
 {%- assign nav_pages = "" | split: "" -%}
@@ -39,8 +38,7 @@
   <nav class="site-nav" aria-label="Site">
     <ul>
       {%- for d in nav_pages %}
-      {%- assign href = d.nav_href | default: d.url %}
-      <li><a href="{{ href | relative_url }}"{% if d.url == page.url and d.nav_href == nil %} aria-current="page"{% endif %}>{{ d.nav_title | default: d.title }}</a></li>
+      <li><a href="{{ d.url | relative_url }}"{% if d.url == page.url %} aria-current="page"{% endif %}>{{ d.nav_title | default: d.title }}</a></li>
       {%- endfor %}
     </ul>
   </nav>

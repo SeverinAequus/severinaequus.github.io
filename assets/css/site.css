@@ -50,14 +50,15 @@
   --bg: #4A1D8C; --fg: #2A1450; --muted: #573A85; --heading: #2A0F55;
   --link: #6A32B8; --link-hi: #2A0F55; --focus: #8A4FFF;
   --brand: #2A0F55; --nav-current: #2A0F55; --nav-rule: #7B4FC0;
-  --foot-bg: #2E1060; --foot-fg: #CDBEEB; --foot-link: #E9DDFF;
+  --foot-bg: #0B4245; --foot-fg: #BFE3E0; --foot-link: #E2FBF8;
   --row-rule: rgba(42,20,80,0.14); --leader: #9A80CC; --ttl: #2A1450; --ttl-hi: #6A32B8;
   --filter-bg: #F5F0FD; --filter-rule: #D9CCF2; --input-bg: #FFFFFF; --input-fg: #2A1450; --input-rule: #B9A3DE; --placeholder: #7E6AA3; --status: #573A85;
   --p-bg: #F5F0FD; --p-fg: #2A1450; --p-border: #D9CCF2; --p-hover: rgba(106,50,184,0.12); --play-bg: #5B2A9E; --play-fg: #FFFFFF; --p-radius: 4px; --accent: #6A32B8;
   --page-bg:
     linear-gradient(180deg, #F1ECFB 0, rgba(241,236,251,0.9) 90px, rgba(241,236,251,0) 340px),
-    linear-gradient(to top, #4A1D8C 0, #5B2A9E 140px, rgba(91,42,158,0.5) 250px, rgba(91,42,158,0) 380px),
-    radial-gradient(ellipse 78% 90% at 50% 38%, #F1ECFB 0, #E9E0F8 40%, #C4AEE8 62%, #8E6CCF 80%, #5B2A9E 94%, #4A1D8C 100%);
+    linear-gradient(to top, #0E5C60 0, #137A7A 140px, rgba(19,122,122,0.5) 250px, rgba(19,122,122,0) 380px),
+    radial-gradient(ellipse 78% 90% at 50% 38%, #F1ECFB 0, #E9E0F8 40%, rgba(233,224,248,0.6) 62%, rgba(233,224,248,0.2) 80%, rgba(233,224,248,0) 94%),
+    linear-gradient(180deg, #5B2A9E 0, #6A3FB0 25%, #3F6FAE 58%, #1A8C8A 85%, #137A7A 100%);
 }
 .theme-athanore {
   --bg: #120A07; --fg: #E3CDB6; --muted: #B8957A; --heading: #F2DFC8;
@@ -170,8 +171,8 @@ img { max-width: 100%; }
 
 /* ------------------------------------------------------------------ other essays page */
 
-/* Lavender behind the header and the text column; royal purple rises up both
-   sides and pools in the space below the list, so dark text stays readable.
+/* Lavender behind the header and the text column; the edges run from royal
+   purple at the top to teal at the bottom, and teal pools in the space below the list, so dark text stays readable.
    The bottom fade is measured from the foot, so it holds when a search
    shortens the list. */
 .theme-other .list-page { padding-bottom: 220px; }
