@@ -249,7 +249,7 @@ img { max-width: 100%; }
 .lectern .buy { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; font-size: 18px; }
 .lectern.umbrae a { color: #C9CDD3; }
 .lectern.umbrae a:hover { color: #FFFFFF; }
-.persp { perspective: 1200px; width: 100%; }
+.persp { display: block; perspective: 1200px; width: 100%; }
 .book3d { position: relative; transform-style: preserve-3d; }
 .lectern.luminis .book3d { transform: translateX(16%) rotateY(38deg); transform-origin: left center; }
 .lectern.umbrae .book3d { transform: translateX(-16%) rotateY(-38deg); transform-origin: right center; }
