@@ -282,6 +282,32 @@ img { max-width: 100%; }
 .candle-hint { margin: 18px 0 0; font-size: 15px; font-style: italic; color: #A99C86; }
 @media (prefers-reduced-motion: reduce) { .candle .flame, .glow, .smoke { animation: none; } .lectern, .spine { transition: none; } }
 
+/* The hero picture: its edges are feathered to transparent with a mask (one
+   fade across, one down, intersected), so it melts into the page's dark
+   background instead of sitting on it as a rectangle. Each book in it is a
+   link. The flame is painted out of the picture (assets/img/libri-hero.jpg);
+   the flickering flame, its halo and the smoke are laid over the wick, sized
+   in % of the picture so they track it at every width. Snuffing dims it all. */
+.hero { position: relative; left: 50%; translate: -50% 0; width: min(1400px, 115vw); margin: -10px 0 0; }
+.hero img:not(.flame) {
+  display: block; width: 100%; height: auto; transition: filter 1.4s ease;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent), linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
+          mask-composite: intersect;
+}
+.snuffed .hero img:not(.flame) { filter: brightness(.3); }
+.hero-book { position: absolute; border-radius: 4px; }
+.hero-book.luminis { left: 9.5%; top: 13%; width: 34%; height: 56%; }
+.hero-book.umbrae { left: 57.5%; top: 15%; width: 35%; height: 52%; }
+.hero .candle-btn { position: absolute; left: 45.4%; top: 27.63%; width: 9.33%; padding: 0; }
+.hero .candle { width: 100%; height: auto; aspect-ratio: 87 / 378; }
+.hero .candle .halo { left: -36%; top: -10.6%; width: 172%; height: 42%; margin: 0; }
+.hero .candle .smoke-wisp { left: 33.3%; top: -11.4%; width: 34.5%; height: 23.8%; }
+.under-hero { align-items: flex-start; gap: 32px 18vw; margin-top: -40px; }
+.under-hero .lectern h2 { margin-top: 0; }
+.under-hero .lectern:hover { transform: none; }
+
 .motto { position: relative; max-width: 30ch; margin: 88px auto 0; text-align: center; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.3; font-style: italic; color: #EDE3CC; }
 .series { position: relative; margin: 22px auto 0; text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; }
 /* A quiet line about where book proceeds go: findable, not a call to action. */

@@ -8,17 +8,21 @@ theme: home
 <section class="libri" id="libri" aria-label="The Libri">
   <div class="glow" aria-hidden="true"></div>
 
-  <div class="desk">
+  <figure class="hero">
+    <img src="{{ '/assets/img/libri-hero.jpg' | relative_url }}" alt="Liber Luminis and Liber Umbrae on iron book stands on an old wooden desk, a candle between them, scrolls, a quill and ink at the sides" width="1586" height="992">
+    <a class="hero-book luminis" href="{{ '/books/#liber-luminis' | relative_url }}" aria-label="More about Liber Luminis"></a>
+    <a class="hero-book umbrae" href="{{ '/books/#liber-umbrae' | relative_url }}" aria-label="More about Liber Umbrae"></a>
+    <button type="button" class="candle-btn" aria-pressed="true" aria-label="Snuff the candle">
+      <span class="candle" aria-hidden="true">
+        <span class="halo"></span>
+        <img class="flame" src="{{ '/assets/img/candle-flame.png' | relative_url }}" alt="" width="87" height="378">
+        <svg class="smoke-wisp" viewBox="0 0 30 90" width="30" height="90"><defs><filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.3"/></filter></defs><path class="smoke" d="M15 88 C8 76 23 66 14 54 C7 44 21 34 13 20 C9 13 14 6 12 0" fill="none" stroke="rgba(205,196,184,0.5)" stroke-width="2.2" stroke-linecap="round" filter="url(#haze)"/></svg>
+      </span>
+    </button>
+  </figure>
+
+  <div class="desk under-hero">
     <article class="lectern luminis">
-      <a class="persp" href="{{ '/books/#liber-luminis' | relative_url }}" aria-label="More about Liber Luminis">
-        <div class="book3d">
-          {% include luminis-spine.html %}
-          <div class="cover" style="border-radius: 2px 6px 6px 2px; box-shadow: 26px 30px 50px rgba(0,0,0,0.7)">
-            <img src="{{ '/assets/img/liber-luminis.jpg' | relative_url }}" alt="Liber Luminis: a gold-embossed vellum cover with the A.A. seal" width="640" height="960">
-            <div class="tint" aria-hidden="true" style="background: linear-gradient(90deg, rgba(10,8,5,0.55), rgba(10,8,5,0) 60%, rgba(255,200,110,0.18))"></div>
-          </div>
-        </div>
-      </a>
       <h2 style="color: #F1D58A">Liber Luminis</h2>
       <p class="blurb">Builds the framework: the questions initiates have early on, and exactly what it takes to become an Adept.</p>
       <p class="buy">
@@ -28,28 +32,7 @@ theme: home
       </p>
     </article>
 
-    <div class="candle-stand">
-      <button type="button" class="candle-btn" aria-pressed="true" aria-label="Snuff the candle" title="Snuff the candle">
-        <span class="candle" aria-hidden="true">
-          <span class="halo"></span>
-          <img class="wax" src="{{ '/assets/img/candle.png' | relative_url }}" alt="" width="87" height="378">
-          <img class="flame" src="{{ '/assets/img/candle-flame.png' | relative_url }}" alt="" width="87" height="378">
-          <svg class="smoke-wisp" viewBox="0 0 30 90" width="30" height="90"><defs><filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.3"/></filter></defs><path class="smoke" d="M15 88 C8 76 23 66 14 54 C7 44 21 34 13 20 C9 13 14 6 12 0" fill="none" stroke="rgba(205,196,184,0.5)" stroke-width="2.2" stroke-linecap="round" filter="url(#haze)"/></svg>
-        </span>
-      </button>
-      <p class="candle-hint">Snuff the candle</p>
-    </div>
-
     <article class="lectern umbrae">
-      <a class="persp" href="{{ '/books/#liber-umbrae' | relative_url }}" aria-label="More about Liber Umbrae">
-        <div class="book3d">
-          <div class="cover" style="border-radius: 6px 2px 2px 6px; box-shadow: -26px 30px 50px rgba(0,0,0,0.75)">
-            <img src="{{ '/assets/img/liber-umbrae.jpg' | relative_url }}" alt="Liber Umbrae: a black leather cover with the A.A. seal in silver" width="640" height="960">
-            <div class="tint" aria-hidden="true" style="background: linear-gradient(270deg, rgba(5,5,6,0.6), rgba(5,5,6,0) 60%, rgba(255,200,110,0.14))"></div>
-          </div>
-          <div class="page-edge" aria-hidden="true"><div class="leaves"></div><span class="shade"></span></div>
-        </div>
-      </a>
       <h2 style="color: #D3D6DB">Liber Umbrae</h2>
       <p class="blurb">Applies that framework to the difficult questions, with the autobiographical subplot in full force.</p>
       <p class="buy">

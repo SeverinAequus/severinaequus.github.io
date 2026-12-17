@@ -55,7 +55,7 @@
       candle.setAttribute('aria-pressed', String(lit));
       const label = lit ? 'Snuff the candle' : 'Light the candle';
       candle.setAttribute('aria-label', label);
-      candle.title = label;
+      if (candle.title) candle.title = label;
       if (hint) hint.textContent = lit ? 'Snuff the candle' : 'Light it again';
     });
   }
