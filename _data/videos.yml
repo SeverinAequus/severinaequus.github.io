@@ -1,0 +1,56 @@
+# Videos on the YouTube channel: the Dr. Burns interview first, then the
+# rest oldest to newest, the order the channel is best watched in. The
+# Videos page (/videos/) shows each one as a thumbnail that turns into the
+# YouTube player when clicked. The feed of the channel's latest videos:
+# https://www.youtube.com/feeds/videos.xml?channel_id=UC4pwfm2v2VmN9SZy_0GxveQ
+#
+#   id:         the YouTube video id (the v= part of the watch URL)
+#   date:       when it was published
+#   length:     running time, as shown
+#   thumb:      our own thumbnail, in place of the one YouTube serves
+#   restricted: true when YouTube makes viewers sign in to confirm their age.
+#               Those can't play inside another site, so the page sends
+#               them to YouTube instead.
+
+- id: DWjZojfcqyM
+  title: Dr. Burns Interviews Severin Aequus
+  date: 2026-06-13
+  length: "1:05:13"
+  summary: A long conversation about the books and the ideas behind them.
+
+- id: 0SNMkDnHekE
+  title: Scientific Illuminism Institute Teaser Intro
+  date: 2020-11-02
+  length: "7:03"
+  summary: A short introduction to the channel and what it set out to explore.
+
+- id: SpSqJuFQ9tY
+  title: What is Scientific Illuminism?
+  date: 2020-11-16
+  length: "16:14"
+  summary: The scientific method, turned on the mind, with an experiment you can try yourself.
+
+- id: ns4Lb3EG2M0
+  title: "Prostitution: The Largest Gig Economy No One Is Talking About"
+  date: 2020-11-27
+  length: "16:50"
+  restricted: true
+  summary: "For anyone thinking about getting into sex work: an honest look at the pros and cons before making the call."
+
+- id: srs-1ktnhBk
+  title: What REALLY is Astral Projection?
+  date: 2020-12-11
+  length: "7:25"
+  summary: What actually leaves the body, and where does it go?
+
+- id: 0GXelSHEkp0
+  title: Is Illuminism a Reference to the Illuminati?
+  date: 2021-01-02
+  length: "6:00"
+  summary: The question everyone asks first, answered once and for all.
+
+- id: OVxtnMHSCUQ
+  title: How To Take Back Control Of Your Emotions
+  date: 2021-01-19
+  length: "6:36"
+  summary: Other people seem to decide how you feel all day long. This video is about taking that power back.

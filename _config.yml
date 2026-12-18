@@ -23,6 +23,7 @@ collections:
   other: { output: true }
   bio:   { output: true }
   extra: { output: true }
+  videos: { output: true }
 
 defaults:
   - scope: { path: "" }

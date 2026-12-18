@@ -1,0 +1,57 @@
+---
+title: Videos
+nav_title: YouTube
+nav_order: 7
+permalink: /videos/
+theme: video
+summary: Talks and an interview from the Scientific Illuminism Institute channel.
+---
+{%- comment -%}
+  The videos come from _data/videos.yml. Each shows as its YouTube thumbnail
+  until clicked; only then is the player loaded (from youtube-nocookie.com),
+  so visitors who don't press play send nothing to YouTube but the thumbnail
+  requests. assets/js/videos.js does the swap and pauses the others.
+{%- endcomment -%}
+{%- assign channel = "https://www.youtube.com/@scientific-illuminism" -%}
+<div class="video-page">
+  <h1>Videos</h1>
+  <p class="lede">Talks from the Scientific Illuminism Institute channel, and an interview. They play right here.</p>
+
+  <ol class="video-list">
+    {%- for v in site.data.videos %}
+    {%- assign watch = "https://www.youtube.com/watch?v=" | append: v.id %}
+    <li class="video" id="{{ v.title | slugify }}">
+      <div class="video-frame">
+        {%- if v.restricted %}
+        <a class="video-poster" href="{{ watch }}" target="_blank" rel="noopener" aria-label="Watch {{ v.title | escape }} on YouTube (opens in a new tab)">
+          <img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+          <span class="video-play" aria-hidden="true"></span>
+        </a>
+        {%- else %}
+        <button type="button" class="video-poster" data-id="{{ v.id }}" data-title="{{ v.title | escape }}" aria-label="Play {{ v.title | escape }}">
+          {%- if v.thumb %}{% assign thumb = v.thumb | relative_url %}{% else %}{% assign thumb = "https://i.ytimg.com/vi/" | append: v.id | append: "/maxresdefault.jpg" %}{% endif %}
+          <img src="{{ thumb }}" alt="" {% unless forloop.first %}loading="lazy" {% endunless %}width="1280" height="720">
+          <span class="video-play" aria-hidden="true"></span>
+        </button>
+        {%- endif %}
+      </div>
+      <div class="video-text">
+        <h2 class="video-title">{{ v.title | escape }}</h2>
+        <p class="video-meta"><time datetime="{{ v.date | date: '%Y-%m-%d' }}">{{ v.date | date: "%B %Y" }}</time> · {{ v.length }}</p>
+        {%- if v.summary %}
+        <p class="video-summary">{{ v.summary | escape }}</p>
+        {%- endif %}
+        {%- if v.restricted %}
+        <p class="video-note">YouTube asks viewers to confirm their age for this one, so it plays on YouTube, in a new tab.</p>
+        {%- else %}
+        <p class="video-note"><a href="{{ watch }}" target="_blank" rel="noopener">Open on YouTube</a></p>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+
+  <p class="video-channel"><a href="{{ channel }}" target="_blank" rel="noopener">The whole channel on YouTube</a></p>
+</div>
+
+<script src="{{ '/assets/js/videos.js' | relative_url }}" defer></script>

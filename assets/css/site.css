@@ -1,7 +1,7 @@
 /*
   Scientific Illuminism: the scriptorium at night.
   One stylesheet for every page. Each page picks a theme with `theme:` in its
-  front matter (home, media, occult, love, other, athanore); the theme sets the colour
+  front matter (home, media, occult, love, other, athanore, video); the theme sets the colour
   variables below and a few page-specific decorations.
 */
 
@@ -68,6 +68,14 @@
   --row-rule: #3A1C11; --leader: #6E3A22; --ttl: #F2DFC8; --ttl-hi: #FFC98A;
   --filter-bg: #180C08; --filter-rule: #4A2416; --input-bg: #0E0604; --input-fg: #F2DFC8; --input-rule: #6E3A22; --placeholder: #9C7E66; --status: #B8957A;
   --p-bg: #1E0F09; --p-fg: #E3CDB6; --p-border: #4A2416; --p-hover: rgba(232,161,90,0.14); --play-bg: #C87533; --play-fg: #120A07; --p-radius: 4px; --accent: #E8A15A;
+}
+
+.theme-video {
+  --bg: #0D0B0A; --fg: #D9CFBC; --muted: #BFB39D; --heading: #EDE3CC;
+  --link: #E2C16B; --link-hi: #FFE3A1; --focus: #FFC765;
+  --brand: #EDE3CC; --nav-current: #FFE3A1; --nav-rule: #B3262B;
+  --foot-bg: #070606; --foot-fg: #8F836F; --foot-link: #E2C16B;
+  --page-bg: radial-gradient(ellipse 90% 60% at 50% -10%, #2A1512, #0D0B0A 70%);
 }
 
 /* ------------------------------------------------------------------ base */
@@ -347,9 +355,10 @@ img { max-width: 100%; }
 .spine.s-occult { width: 86px; height: 310px; background: linear-gradient(90deg, #0E0E10, #2A2A2E 40%, #1C1C1F 70%, #09090A); color: #C9CDD3; box-shadow: inset 0 18px 0 -12px #8D9198, inset 0 -18px 0 -12px #8D9198; font-size: 21px; }
 .spine.s-love { width: 90px; height: 326px; background: linear-gradient(90deg, #C8006E, #FF5FC1 35%, #E14BFF 70%, #8F4BFF); color: #FFFFFF; box-shadow: inset 0 18px 0 -12px #FFE14D, inset 0 -18px 0 -12px #1FD6FF; font-size: 21px; }
 .spine.s-other { width: 70px; height: 296px; background: linear-gradient(90deg, #2E1060, #6E40B5 40%, #52238F 70%, #2E1060); color: #EFE6FF; box-shadow: inset 0 18px 0 -12px #B8913A, inset 0 -18px 0 -12px #B8913A; font-size: 19px; }
+.spine.s-video { width: 74px; height: 300px; background: linear-gradient(90deg, #120708, #3A0D10 40%, #2A090B 70%, #120708); color: #EDE3CC; box-shadow: inset 0 18px 0 -12px #B3262B, inset 0 -18px 0 -12px #B3262B; font-size: 20px; }
 .spine.s-bio { width: 78px; height: 280px; background: linear-gradient(90deg, #2A0E08, #6E2716 40%, #5A1E12 70%, #2A0E08); color: #F2C48A; box-shadow: inset 0 18px 0 -12px #C87533, inset 0 -18px 0 -12px #C87533; font-size: 20px; }
 .spine:hover { color: inherit; }
-.spine.s-other:hover { color: #EFE6FF; } .spine.s-media:hover { color: #5E4512; } .spine.s-occult:hover { color: #C9CDD3; } .spine.s-love:hover { color: #FFFFFF; } .spine.s-bio:hover { color: #F2C48A; }
+.spine.s-other:hover { color: #EFE6FF; } .spine.s-media:hover { color: #5E4512; } .spine.s-occult:hover { color: #C9CDD3; } .spine.s-love:hover { color: #FFFFFF; } .spine.s-bio:hover { color: #F2C48A; } .spine.s-video:hover { color: #EDE3CC; }
 .leaner { width: 60px; height: 250px; margin-left: 18px; background: linear-gradient(90deg, #4A3A28, #6B5538 50%, #3E3020); border-radius: 3px 3px 0 0; transform: rotate(-9deg); transform-origin: bottom left; }
 .shelf-key { flex: 1 1 340px; min-width: 0; display: grid; gap: 26px; margin: 0; }
 .shelf-key dt { font-family: 'Marcellus', serif; font-size: 22px; }
@@ -362,6 +371,7 @@ img { max-width: 100%; }
   .spine.s-love { width: 58px; height: 240px; font-size: 17px; }
   .spine.s-other { width: 48px; height: 218px; font-size: 15px; }
   .spine.s-bio { width: 52px; height: 206px; font-size: 16px; }
+  .spine.s-video { width: 50px; height: 222px; font-size: 16px; }
   .leaner { display: none; }
 }
 
@@ -392,3 +402,32 @@ img { max-width: 100%; }
           mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent);
           mask-composite: intersect;
 }
+
+/* ------------------------------------------------------------------ videos page */
+
+.video-page { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 72px 5vw 120px; box-sizing: content-box; }
+.video-page h1 { margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.1; color: var(--heading); }
+.video-page .lede { margin: 20px 0 0; max-width: 54ch; font-size: 22px; font-style: italic; color: var(--muted); }
+.video-list { list-style: none; margin: 64px 0 0; padding: 0; display: grid; gap: 64px; }
+.video { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px 40px; align-items: start; scroll-margin-top: 24px; }
+.video:first-child { grid-template-columns: 1fr; }
+.video:first-child .video-title { font-size: 32px; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px; background: #000; box-shadow: 0 0 0 1px #2E2420, 0 24px 50px rgba(0,0,0,0.6); }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-poster { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+.video-poster img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .82; transition: opacity .3s ease, transform .6s ease; }
+.video-poster:hover img, .video-poster:focus-visible img { opacity: 1; transform: scale(1.02); }
+.video-poster:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+.video-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(13,11,10,0.72); box-shadow: 0 0 0 2px #E2C16B, 0 8px 24px rgba(0,0,0,0.5); transition: background .3s ease; }
+.video-play::after { content: ""; position: absolute; left: 31px; top: 23px; border-style: solid; border-width: 15px 0 15px 24px; border-color: transparent transparent transparent #F1D58A; }
+.video-poster:hover .video-play, .video-poster:focus-visible .video-play { background: #B3262B; }
+.video-title { margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: var(--heading); }
+.video-meta { margin: 6px 0 0; font-size: 16px; letter-spacing: 0.03em; color: var(--muted); }
+.video-summary { margin: 14px 0 0; }
+.video-note { margin: 12px 0 0; font-size: 16px; color: var(--muted); }
+.video-channel { margin: 80px 0 0; font-family: 'Marcellus', serif; font-size: 20px; }
+@media (max-width: 760px) {
+  .video { grid-template-columns: 1fr; }
+  .video-list { gap: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .video-poster img { transition: none; } }
