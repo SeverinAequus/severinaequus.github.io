@@ -407,7 +407,7 @@ img { max-width: 100%; }
 
 .video-page { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 72px 5vw 120px; box-sizing: content-box; }
 .video-page h1 { margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.1; color: var(--heading); }
-.video-page .lede { margin: 20px 0 0; max-width: 54ch; font-size: 22px; font-style: italic; color: var(--muted); }
+.video-page .lede { margin: 20px 0 0; font-size: 22px; font-style: italic; color: var(--muted); }
 .video-list { list-style: none; margin: 64px 0 0; padding: 0; display: grid; gap: 64px; }
 .video { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px 40px; align-items: start; scroll-margin-top: 24px; }
 .video:first-child { grid-template-columns: 1fr; }
