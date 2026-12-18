@@ -23,7 +23,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 AUTHOR = "Severin Aequus"
 TITLE_FROM_FILENAME = {
-    "Monogamy_-_Just_Relax", "Poly_Relationship_Hierarchies", "Zombie-stage_Capitalism",
+    "Monogamy_-_Just_Relax", "Poly_Relationship_Hierarchies",
     "The_Mardi_Gras_Effect", "Why_Do_Women_Lie_During_Courtship",
 }
 YEAR_OVERRIDE = {"The_Mardi_Gras_Effect": "2025", "I_Scents_That_I_Love_You": "2025"}

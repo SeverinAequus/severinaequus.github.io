@@ -127,7 +127,7 @@ img { max-width: 100%; }
 .entry-filter input { width: 100%; box-sizing: border-box; padding: 10px 14px; font: inherit; font-size: 19px; color: var(--input-fg); background: var(--input-bg); border: 1px solid var(--input-rule); border-radius: 2px; }
 .entry-filter input::placeholder { color: var(--placeholder); }
 .entry-status { margin: 6px 0 0; font-size: 15px; color: var(--status); }
-.entry-filter .entry-status { margin-top: 8px; line-height: 24px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .entry-list { list-style: none; margin: 0; padding: 0; }
 .entry { padding: 16px 0; border-bottom: 1px solid var(--row-rule); scroll-margin-top: 140px; }
@@ -140,10 +140,29 @@ img { max-width: 100%; }
 .entry-copy { all: unset; cursor: pointer; flex: 0 0 auto; color: var(--leader); font-size: 18px; opacity: 0; transition: opacity .2s; }
 .entry:hover .entry-copy, .entry-copy:focus-visible { opacity: 1; }
 .entry-copy:hover { color: var(--ttl-hi); }
+/* A one- or two-sentence teaser under the title, from _data/summaries.yml.
+   Its width is a share of the row, so it grows with the list and stops a
+   little short of where the Read/Listen/Watch links begin. */
+.entry-summary { max-width: 78%; margin: 6px 0 0; font-size: 17px; line-height: 1.5; font-style: italic; color: var(--muted); }
 .entry-empty { margin: 32px 0 0; color: var(--muted); }
 .entry-help { margin: 64px 0 0; font-size: 16px; color: var(--status); }
 .entry-media-error { margin: 12px 0 0; font-size: 16px; color: var(--status); }
 
+/* Phones: the summary is folded away. Tapping a title that has one (marked
+   with a chevron) unfolds it between the title and the links instead of
+   opening the essay; Read still opens it. entry-list.js adds .fold to the list
+   and unfolds the first summary, so without JS every summary just shows. */
+@media (max-width: 600px) {
+  .has-summary { display: flex; flex-direction: column; gap: 4px; }
+  .has-summary > * { order: 4; }
+  .has-summary .entry-head { display: contents; }
+  .has-summary .entry-title { order: 1; }
+  .has-summary .entry-summary { order: 2; max-width: none; margin: 2px 0 4px; }
+  .has-summary .entry-actions { order: 3; }
+  .fold .has-summary .entry-title::after { content: ""; display: inline-block; width: .38em; height: .38em; margin: 0 0 .18em .45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .6; transition: transform .25s; }
+  .fold .has-summary.unfolded .entry-title::after { transform: translateY(.2em) rotate(225deg); }
+  .fold .has-summary:not(.unfolded) .entry-summary { display: none; }
+}
 @media (max-width: 600px) {
   .entry-head { flex-wrap: wrap; gap: 4px 14px; }
   .entry-leader { display: none; }
@@ -313,6 +332,7 @@ img { max-width: 100%; }
 /* A quiet line about where book proceeds go: findable, not a call to action. */
 .proceeds { position: relative; max-width: 46ch; margin: 18px auto 0; text-align: center; font-size: 16px; font-style: italic; line-height: 1.5; color: var(--muted); }
 .prose .proceeds { margin-top: 56px; }
+.nowrap { white-space: nowrap; }
 
 .shelf-section { position: relative; padding: 120px 5vw 40px; background: linear-gradient(#15110C, #241A11 30%, #2E2117); }
 .inner { max-width: 1100px; margin: 0 auto; }
@@ -363,3 +383,12 @@ img { max-width: 100%; }
 .prose h1 { font-size: clamp(36px, 4.6vw, 56px); margin: 0 0 32px; }
 .prose h2 { font-size: 32px; margin: 56px 0 16px; }
 .prose img { vertical-align: middle; }
+.prose figure.canon { margin: 32px auto 20px; max-width: 640px; }
+.prose figure.canon img {
+  display: block; width: 100%; height: auto;
+  /* Feather the edges (about 5%) so the picture has no visible outline on the page. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent);
+          mask-composite: intersect;
+}

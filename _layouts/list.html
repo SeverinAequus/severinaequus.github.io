@@ -88,13 +88,17 @@ layout: default
     {%- assign id = base | slugify -%}
     {%- if ext == ".md" -%}{%- assign has_md = true -%}{%- assign tgt = "" -%}
     {%- else -%}{%- if ext == ".pdf" -%}{%- assign has_pdf = true -%}{%- else -%}{%- assign has_txt = true -%}{%- endif -%}{%- assign tgt = ' target="_blank" rel="noopener"' -%}{%- endif %}
-  <li class="entry" id="{{ id }}" data-base="{{ base | escape }}">
+    {%- assign summary = site.data.summaries[base] %}
+  <li class="entry{% if summary %} has-summary{% endif %}" id="{{ id }}" data-base="{{ base | escape }}">
     <div class="entry-head">
       <a class="entry-title" href="{{ url }}"{{ tgt }}>{{ title | escape }}</a>
       <button type="button" class="entry-copy" title="Copy link to this essay" aria-label="Copy link to {{ title | escape }}" hidden><svg viewBox="0 0 24 24" width="0.8em" height="0.8em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
       <span class="entry-leader" aria-hidden="true"></span>
       <span class="entry-actions"><a href="{{ url }}"{{ tgt }}>Read</a></span>
     </div>
+    {%- if summary %}
+    <p class="entry-summary" id="{{ id }}-summary">{{ summary | escape }}</p>
+    {%- endif %}
   </li>
   {%- endif -%}
 {%- endfor -%}
@@ -111,10 +115,8 @@ layout: default
   <div class="entry-filter">
     <label for="entry-filter-input">{{ page.filter_label | default: "Search" }}</label>
     <input id="entry-filter-input" type="search" placeholder="Type part of a title" autocomplete="off" spellcheck="false">
-    <p class="entry-status" aria-live="polite" data-noun="{{ noun }}">{{ count }} {{ noun }}</p>
+    <p class="entry-status visually-hidden" aria-live="polite" data-noun="{{ noun }}"></p>
   </div>
-  {%- else %}
-  <p class="entry-status" data-noun="{{ noun }}">{{ count }} {{ noun }}</p>
   {%- endif %}
   <ol class="entry-list" data-repo="{{ site.repository }}" data-release="{{ release }}"
       {%- if page.moved_to %} data-moved="{% for n in page.except %}{% assign to = page.moved_to[n] %}{% if to %}{% for b in site.data[n] %}{{ b | slugify }}={{ to | relative_url }} {% endfor %}{% endif %}{% endfor %}"{% endif %}>

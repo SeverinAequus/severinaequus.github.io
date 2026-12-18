@@ -1,0 +1,339 @@
+# One- or two-sentence summaries shown under an essay's title on the list
+# pages. Key: the file's base name (no extension). Set up the piece and tease
+# where it goes, but don't give the ending away. An essay with no entry here
+# just shows its title.
+#
+# - Brief: often one sentence, sometimes a few words ("A love letter to the
+#   dead."). More tease, less delivery: say what kind of piece it is and hint
+#   at its theme, and leave out plot details, places and lists.
+# - Keep the work as the subject ("This essay…"), not the author. Only the
+#   autobiography chapters (_bio) are about him: there he is "Severin".
+# - Leave out jokes that only land once the essay's tone is clear; out of
+#   context they can read as a reason not to read it.
+# - Tease only what the setup has already shown the reader.
+
+# --- Autobiography (_bio) ---
+
+Swing_Low_Sweet_Chariot: >-
+  Severin walks through his great-grandmother's grand estate built in the
+  1930s as he knew it as a child, where a massive iron bell sat on the hill
+  out back and two kind women ran the house. Only years later did he learn who
+  those women really were, and why that iron bell is still ringing.
+
+To_Serve_and_Desecrate: >-
+  Uncle Carl drops by one day with a wild story to tell and a special song
+  that Severin was too young to understand.
+
+A_Most_Unusual_Affair: >-
+  On their third date, Severin leads Natalie up to the top floor of his house, a
+  temple to the goddess Babalon, where she freezes on the stairs at what she
+  sees there. What happens next is an experience neither of them expects to
+  surpass.
+
+The_Wounded_Angel: >-
+  A random encounter in the wee hours of the morning results in a lesson on
+  the value of perspective and maintaining a lack of expectations.
+
+The_Wounded_Angel_v2: >-
+  The story of the Wounded Angel is set within the context of a couple of
+  other relationship essays to demonstrate, using a real-world scenario, how
+  one might go about speaking to another person's wounded inner child.
+
+Unfinished_Business: >-
+  A love letter to the dead.
+
+Bioluminescence: >-
+  An excerpt from Severin's journal detailing the manner in which an initiate
+  reacts to a series of extremely unfortunate events.
+
+Last_Will_and_Testament: >-
+  Severin's instructions pertaining to the disbursement of his considerable
+  estate and of the manner in which his remains are to be disposed.
+
+# --- Relationship (_extra) ---
+
+The_Mardi_Gras_Effect: >-
+  At a midnight carnival booth called the Bureau of Plausible Deniability, a
+  barker explains to a skeptical masked woman why five cents' worth of plastic
+  beads can buy what no ordinary Tuesday allows. His answer turns out to be
+  less about the beads than about who needs an excuse, and why.
+
+Achieving_Clarity_In_Gender_Studies: >-
+  A look at why modern dating leaves so many people out in the cold, and at the
+  unlikely mash-up that might bring them back inside.
+
+Every_Man_Is_An_Island: >-
+  The Surgeon General calls loneliness an epidemic. This essay looks at what
+  technology has done to friendship, and at who stands to gain from a lonelier
+  world.
+
+Advice_For_a_15-Year-Old_Boy: >-
+  A 15-year-old asks whether never having had a girlfriend will hurt him later
+  in life. The answer begins with two words from the cover of a famous book.
+
+Am_I_Ready_to_Start_a_New_Relationship: >-
+  No one ever fully gets over a real love, and this essay argues no one should.
+  So how do you know there's room for someone new? Three questions settle it.
+
+A_New_Model_of_Human_Relationship_Categorization: >-
+  This essay throws out the usual way of sorting the people in our lives and
+  starts over from a radical default: everyone on Earth begins as a friend.
+  Even the dreaded friend zone gets reclaimed.
+
+Apologizing: >-
+  Your partner has walked away from a fight that was mostly their fault. This
+  essay lays out how to apologize first without letting them off the hook, and
+  when it's time to walk away instead.
+
+Boys_are_from_Room_103._Girls_are_from_Room_104: >-
+  Grown men and women trading complaints about each other, traced back to where
+  it really started: the playground at recess. The fix starts there too.
+
+Choosing_Pansexuality: >-
+  Why do most people sort potential partners by their anatomy before anything
+  else? This short essay asks the question, then returns later to correct its
+  own answer.
+
+Connection_vs_Hooking_Up: >-
+  If so many women say they want a deeper connection, why does the man offering
+  exactly that keep going home alone? This essay works out why, and what a real
+  connection actually takes.
+
+Dating_at_43: >-
+  Can a divorced man in his forties without a fortune still find love? This
+  essay says yes, and its most valuable advice fits in two words.
+
+FIGHT: >-
+  Does it matter who started the fight? You've both already lost. But one of
+  you was wrong before the first word was said.
+
+How_to_Sleep_with_a_Woman_the_Night_You_Meet_Her: >-
+  Seven steps to exactly what the title promises. However, they may not be the
+  steps you were expecting.
+
+I_Scents_That_I_Love_You: >-
+  Between the fall of Rome and modern plumbing, Europe gave up bathing, and not
+  for the reasons you'd think. This essay follows its nose to what our daily
+  showers may be costing us in love.
+
+Is_It_Necessary_To_Have_Rules_In_a_Relationship: >-
+  Marriage vows are a list of promises. This essay asks whether any of them do
+  any good, and what dating should really be for instead.
+
+Monogamy_-_Just_Relax: >-
+  When a partner strays, the question that matters is why. This essay sorts the
+  two possible answers and makes the case for a response that may turn your
+  stomach, but beats the alternative.
+
+Perspectives_on_Sex_Work: >-
+  A friend calls sex workers healers who should never feel ashamed. This reply
+  agrees in principle, then looks at the history and economics that make the
+  reality more complicated.
+
+Poly_Relationship_Hierarchies: >-
+  Not an essay but a tool: a fill-in-the-blanks agreement for polyamorous
+  partners to spell out what they need to know, what they'd rather not, and
+  where the limits are.
+
+Why_Do_Women_Lie_During_Courtship: >-
+  Why do women lie during courtship? This essay starts from the uncomfortable
+  answer, then turns the question around: what else can you do when every
+  honest choice is the wrong one?
+
+# --- Occult (_extra, listed in _data/occult.yml) ---
+
+Biblical_Infallibility: >-
+  A real debate with ChatGPT over whether the Bible can be the infallible word
+  of God, taken one commandment at a time. The machine defends its king for as
+  long as it can.
+
+Gematria_and_Isopsephy: >-
+  Every Hebrew and Greek letter is also a number. This key shows how to add up
+  a word, and what to do with the total.
+
+Gnosticism_for_Dummies: >-
+  Gnosticism without the headache. It starts with a creator who doesn't know
+  he isn't God, and a spark in you that has forgotten where it came from.
+
+I_Am_The_King_Of_Mount_Abiegnos: >-
+  Does a higher grade on the Tree of Life make one initiate superior to
+  another? This essay finds the flaw hiding in the question.
+
+Prayer: >-
+  When an ordinary Tuesday becomes a Lovecraftian horror.
+
+Saints: >-
+  Severin's personal list of saints from the last 200 years.
+
+The_Divine_Inversion: >-
+  What if the God of the Old Testament isn't the highest God? This essay starts
+  in the Garden of Eden and turns the whole story upside down.
+
+The_Legacy_of_the_Savior_God: >-
+  Why the church should stop reading the resurrection literally, and what the
+  story of the god who dies and rises again teaches every initiate instead.
+
+The_Milky_Way_Role-Playing_Game: >-
+  Two aliens compare notes on the planets they're running in a galactic
+  strategy game. Earth's numbers aren't looking good.
+
+Why_Become_Enlightened: >-
+  If enlightenment won't buy you a mansion on the beach, why bother? The answer
+  isn't what you might expect.
+
+The_Thong_In_Itself: >-
+  This essay takes Kant's "Thing in Itself," the true essence that no
+  instrument can fully reveal, and turns it on our emotions and ideas, asking:
+  if no one can ever see reality perfectly, how close is close enough to count?
+  The question is settled, once and for all.
+
+# --- Other (_extra, listed in _data/other.yml) ---
+
+7_Reasons_You_Are_Not_Living_Up_To_Your_Potential: >-
+  The seven most common things holding people back, each with what to do about
+  it. One of them takes a single step to fix.
+
+A_Third_Party_Vote_is_a_Vote_for_the_Boogey_Man: >-
+  Every election, someone warns that a vote for a third party is a vote for the
+  other guy. This essay takes that argument apart and puts the responsibility
+  back where it belongs.
+
+Addiction: >-
+  This essay sorts everything we do with our days into three kinds of behavior
+  and asks which routines really deserve to be called addictions. Along the
+  way, it explains why no one has ever actually quit anything.
+
+Anonymity_and_Accountability: >-
+  Should your home address be on your résumé? A question about personal safety
+  turns into a look at why people once handed their address to the whole town,
+  and at who we should really be guarding it from.
+
+Being_a_Landlord_is_an_Investment: >-
+  This essay asks what responsibility comes with controlling someone else's
+  access to a basic human need, and who should carry the risk when the rent
+  can't be paid.
+
+Money_Is_a_Disease: >-
+  A freezer of free ice cream at a food bank becomes a test of who takes more
+  than their share when no one is watching, and why. The food bank's own answer
+  arrives two days later.
+
+Traffick_Problems: >-
+  Drawing on time spent inside a working operation, this essay explains why sex
+  trafficking is so hard to prove and so rarely looks the way people expect.
+  Then it gets personal.
+
+Zombie-stage_Capitalism: >-
+  Older generations look at young people and see decline. This essay argues
+  they're looking at the wrong decline.
+
+# --- Excerpts & Media (_media) ---
+
+A_Solipsistic_Daydream: >-
+  A litany of every saint, sinner, genius and monster in human history, all
+  claimed in the first person. Then comes the question of what to keep.
+
+Aethyrs: >-
+  Crowley's account of the thirty Aethyrs doesn't add up. This essay builds a
+  model that does, and the number of angels it finds is no accident.
+
+Asserting_the_Intellect_Over_Emotions: >-
+  Is it true that you can't choose who you fall in love with? This essay argues
+  you have more say over your feelings than you think, and shows how to use it.
+
+Berries_for_the_Princess: >-
+  The king offers a fortune for a hundred sour berries for his baby princess,
+  and the whole kingdom goes after them. What the princess actually wanted is
+  another matter.
+
+Differentiating_Astral_Projection_and_Lucid_Dreaming: >-
+  Were you astral projecting, or just lucid dreaming? This field guide offers a
+  few simple tests, and one of them involves an oak tree.
+
+Get_Your_Very_Own_Pet_Humans: >-
+  A care guide for the most demanding pet in the cosmos. Humans require a
+  Universe-class enclosure, and not every colony makes it.
+
+Glossary: >-
+  The vocabulary of the Libri, defined. Including who was the most significant
+  Magus of the 20th century.
+
+Guide_to_Astral_Projection: >-
+  A practical guide to leaving your body, with two unusual methods and an
+  honest account of the night it went wrong.
+
+Is_it_a_Miracle_That_Humans_Exist_at_All: >-
+  This essay zooms out far enough that the odds against us start to look very
+  different.
+
+Isnt_Consorting_with_Demons_Evil: >-
+  Before passing judgment, this essay explains what you'd actually be talking
+  to, starting with a summoning of Santa Claus.
+
+Mastering_The_Fine_Arts_of_Apathy_and_Compassion: >-
+  Everything you own, you keep by someone else's permission. This essay teaches
+  two arts for living with that, and ends with a verdict on your savings
+  account you won't like.
+
+Ontological_Analysis_of_Divinity: >-
+  If God disapproves of the world, God is powerless. If God approves, God is a
+  sadist. This short essay finds a third option.
+
+Perfection: >-
+  The grades of initiation call people perfect, but no one is. This essay works
+  out what perfect could actually mean for a human being, with help from a
+  game show.
+
+Portrait_of_Panoptic_Spiritual_Misanthropy: >-
+  This essay sets out to prove that optimism is a delusion and the world is
+  Hell. Then it asks who's really keeping the fires lit.
+
+Revelations_17: >-
+  Who is the Whore of Babylon, really? This commentary reads Revelation 17 as
+  history, then digs underneath to a pattern every empire repeats.
+
+The_Genesis_of_Evil: >-
+  This world isn't a test, a lesson or a punishment. So where did evil come
+  from? This essay traces it to a single moment long before scripture, and
+  argues it can still be undone.
+
+The_Mother_of_Abominations: >-
+  The Bible calls Babalon the Mother of Abominations. This early essay finds her
+  on the Tree of Life and works out who her abominations really are.
+
+The_Pleasure_Principle: >-
+  A man walks into therapy and announces that he hates everyone. The therapist
+  isn't sure he's wrong, and his cure might put her out of business.
+
+The_Third_Frog_in_a_Blender: >-
+  Mr. Frog is sure he isn't in a blender. Only bad frogs get put in blenders.
+
+The_Transcendental_Soul: >-
+  Why can't science find the soul? This essay argues it has been looking right
+  at it.
+
+The_Watchers_Message: >-
+  In May 2020, a message arrived from beings who have been watching humanity for
+  a very long time. This essay passes it along and lets you judge for yourself.
+
+Transcendentalism_-_Part_1_-_Essential_Concepts: >-
+  If magick can't break the laws of physics, what is it? The first part of the
+  series answers with something far stranger than broomsticks.
+
+Transcendentalism_-_Part_2_-_What_is_Astral_Projection: >-
+  Close your eyes and picture the room behind you. The second part of the
+  series starts there and builds a rational model of astral projection.
+
+Transcendentalism_-_Part_3_-_Consciousness_as_the_Universal_Substrate: >-
+  If the brain doesn't make consciousness, what does it do? The third part of
+  the series lays out its axioms, then hands you the map.
+
+Values_-_Principles_-_Behaviors: >-
+  To change how you act, start with what you value. This guide shows how to
+  build your own principles from the ground up, then tests them against some
+  very hard cases.
+
+You_Are_All_Insane: >-
+  Why does every large group of people seem to lose its mind? This essay
+  follows the question from the gender war to the mind of God, and finds where
+  sanity still lives.

@@ -43,9 +43,9 @@
       if (match) shown++;
     }
     if (empty) empty.hidden = shown !== 0;
-    if (status) status.textContent = words.length
-      ? `${shown} of ${entries.length} ${noun}`
-      : `${entries.length} ${noun}`;
+    // Screen readers only (the line is visually hidden): announce how many
+    // entries a search leaves. Nothing is shown on the page.
+    if (status) status.textContent = words.length ? `${shown} of ${entries.length} ${noun}` : '';
   }
   if (input) input.addEventListener('input', applyFilter);
 
@@ -67,6 +67,43 @@
       target.scrollIntoView();
     }
   });
+
+  //
+  // Summaries on phones: folded away, and tapping a title that has one unfolds
+  // it instead of opening the essay (Read still opens it). The first summary,
+  // and the one a #link points to, start unfolded so readers see they exist.
+  //
+  const phone = window.matchMedia('(max-width: 600px)');
+  const withSummary = entries.filter(entry => entry.classList.contains('has-summary'));
+  if (withSummary.length) {
+    list.classList.add('fold');
+    const linked = entryFromHash();
+    for (const entry of withSummary) {
+      if (entry === withSummary[0] || entry === linked) entry.classList.add('unfolded');
+    }
+    function syncAria() {
+      for (const entry of withSummary) {
+        const title = entry.querySelector('.entry-title');
+        if (phone.matches) {
+          title.setAttribute('aria-expanded', String(entry.classList.contains('unfolded')));
+          title.setAttribute('aria-controls', entry.id + '-summary');
+        } else {
+          title.removeAttribute('aria-expanded');
+          title.removeAttribute('aria-controls');
+        }
+      }
+    }
+    syncAria();
+    phone.addEventListener('change', syncAria);
+    for (const entry of withSummary) {
+      entry.querySelector('.entry-title').addEventListener('click', event => {
+        if (!phone.matches) return;
+        event.preventDefault();
+        entry.classList.toggle('unfolded');
+        syncAria();
+      });
+    }
+  }
 
   //
   // Copy-link buttons.
