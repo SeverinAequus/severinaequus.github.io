@@ -11,8 +11,8 @@ Source for [scientific-illuminism.org](https://scientific-illuminism.org/), the 
 | `_layouts/list.html` | The shared layout for list subpages (Media, Occult, Relationship, Other, Autobiography). |
 | `_includes/` | Page decorations (the Relationship page's hearts and unicorn, the Autobiography page's embers) and the 3D spine of Liber Luminis on the home page. |
 | `_data/occult.yml`, `_data/other.yml` | Which essays in `_extra/` are listed on the Occult and Other pages instead of the Relationship page. |
-| `_data/videos.yml` | The YouTube videos on the Videos page (`/videos/`): the interview first, then oldest to newest. Add a video there when one is posted. |
-| `assets/js/videos.js` | The Videos page: a thumbnail turns into the YouTube player when clicked. |
+| `_data/videos.yml` | The YouTube videos on the YouTube page (`/videos/`): the interview first, then oldest to newest. Add a video there when one is posted. |
+| `assets/js/videos.js` | The YouTube page: a thumbnail turns into the YouTube player when clicked. |
 | `assets/js/entry-list.js` | Browser-side behavior for list subpages: the filter box, copy-link buttons, and the Listen/Watch players. |
 | `assets/js/site.js` | Behavior on every page: the fade between pages, the home page candle, the unicorn. |
 | `assets/css/site.css` | The whole look: one theme per page (`home`, `media`, `occult`, `love`, `other`, `athanore`, `video`), list entries, players, and the home page. |

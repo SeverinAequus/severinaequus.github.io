@@ -1,6 +1,6 @@
-# Videos on the YouTube channel: the Dr. Burns interview first, then the
+# The videos on the YouTube channel: the Dr. Burns interview first, then the
 # rest oldest to newest, the order the channel is best watched in. The
-# Videos page (/videos/) shows each one as a thumbnail that turns into the
+# YouTube page (/videos/) shows each one as a thumbnail that turns into the
 # YouTube player when clicked. The feed of the channel's latest videos:
 # https://www.youtube.com/feeds/videos.xml?channel_id=UC4pwfm2v2VmN9SZy_0GxveQ
 #
@@ -16,7 +16,8 @@
   title: Dr. Burns Interviews Severin Aequus
   date: 2026-06-13
   length: "1:05:13"
-  summary: A long conversation about the books and the ideas behind them.
+  thumb: /assets/img/videos/light-and-shadow.jpg
+  summary: A detailed exploration of the books and the ideas behind them.
 
 - id: 0SNMkDnHekE
   title: Scientific Illuminism Institute Teaser Intro
