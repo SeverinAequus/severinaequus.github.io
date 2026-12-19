@@ -23,8 +23,13 @@ collections:
   other: { output: true }
   bio:   { output: true }
   extra: { output: true }
-  videos: { output: true }
+  youtube: { output: true }
 
 defaults:
   - scope: { path: "" }
     values: { layout: default }
+
+# redirect_from in a page's front matter keeps an old address working
+# (the YouTube page moved from /videos/ to /youtube/).
+plugins:
+  - jekyll-redirect-from
