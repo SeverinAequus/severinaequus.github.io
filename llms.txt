@@ -1,0 +1,61 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  /llms.txt: the site described for AI tools, in the format proposed at
+  llmstxt.org. Built from the same data as the pages: the books
+  (_data/books.yml), each list page's entries (_includes/list-records.html)
+  with their summaries, and the videos (_data/videos.yml). Nothing links
+  here but a <link rel="alternate"> in every page's head.
+{%- endcomment -%}
+{%- assign home = site.home | first -%}
+# {{ site.title }}
+
+> {{ home.summary }}
+
+Severin Aequus: "Technical and social ethicist, just trying to make the world a somewhat more tolerable nightmare." All proceeds from the sales of the books are donated to the unhoused population of Austin, TX, or wherever is local to him at the time.
+
+Everything here is written by Severin himself, except where a piece says otherwise; then the AI model and version are usually named. The essays are PDFs; some also have a plain-text copy, linked below as "Plain text", which is the easiest form to read.
+
+## Books
+
+{% for b in site.data.books -%}
+- [{{ b.name }}]({{ "/books/" | absolute_url }}#{{ b.id }}): {{ b.blurb }} [Amazon]({{ b.amazon }}), [en español]({{ b.amazon_es }}), [Goodreads]({{ b.goodreads }})
+{% endfor -%}
+- [The whole series on Amazon](https://www.amazon.com/dp/B0GGJ1W3NF)
+{%- assign lists = "" | split: "" -%}
+{%- for c in site.collections -%}{%- for d in c.docs -%}{%- if d.layout == "list" and d.nav_order -%}{%- assign lists = lists | push: d -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- assign lists = lists | sort: "nav_order" -%}
+{%- for lp in lists %}
+
+## {{ lp.title }}
+
+{{ lp.summary }} Page: {{ lp.url | absolute_url }}
+{% include list-records.html p=lp -%}
+{%- assign prev = "" -%}
+{%- for r in records -%}
+  {%- assign k = r | split: " " | first -%}
+  {%- if k == prev %}{% continue %}{% endif -%}
+  {%- assign prev = k -%}
+  {%- assign fields = r | remove_first: k | remove_first: " " | split: "|" -%}
+  {%- assign base = fields[0] -%}
+  {%- assign title = lp.titles[base] | default: site.data.titles[base] | default: base | replace: "_", " " -%}
+  {%- assign summary = site.data.summaries[base] | normalize_whitespace -%}
+  {%- assign txt_name = base | append: ".txt" -%}
+  {%- assign txt = coll.files | where: "name", txt_name | first %}
+- [{{ title }}]({{ fields[2] | absolute_url }}){% if summary != "" %}: {{ summary }}{% endif %}{% if txt and fields[1] != "3.txt" %} [Plain text]({{ "/" | append: coll.label | append: "/" | append: txt_name | absolute_url }}){% endif %}
+{%- endfor %}
+{%- endfor %}
+
+## YouTube
+
+Videos from the Scientific Illuminism Institute channel ({{ "https://www.youtube.com/@scientific-illuminism" }}). Page: {{ "/youtube/" | absolute_url }}
+{% for v in site.data.videos %}
+- [{{ v.title }}](https://www.youtube.com/watch?v={{ v.id }}): {{ v.summary }} ({{ v.date | date: "%B %Y" }}, {{ v.length }})
+{%- endfor %}
+
+## Optional
+
+- [Sitemap]({{ "/sitemap.xml" | absolute_url }}): every page and essay
+- [AI Guru](https://notebook.google.com/notebook/b39c086a-fe53-40c4-af91-d343043a37ea): a Gemini notebook that has read both books and their supplements

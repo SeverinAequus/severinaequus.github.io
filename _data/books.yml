@@ -1,0 +1,23 @@
+# The two published books, for the page metadata (_includes/meta.html) and
+# llms.txt. The home page's lecterns and the Books page show the same facts
+# in their own words: change those too when something here changes.
+
+- name: Liber Luminis
+  id: liber-luminis
+  blurb: >-
+    Builds the framework: the questions initiates have early on, and exactly
+    what it takes to become an Adept.
+  cover: /assets/img/liber-luminis.jpg
+  amazon: https://www.amazon.com/gp/product/B0GGJQPG1T
+  amazon_es: https://www.amazon.com/dp/products/B0GJR5YV9T
+  goodreads: https://www.goodreads.com/book/show/246531717-liber-luminis
+
+- name: Liber Umbrae
+  id: liber-umbrae
+  blurb: >-
+    Applies that framework to the difficult questions, with the
+    autobiographical subplot in full force.
+  cover: /assets/img/liber-umbrae.jpg
+  amazon: https://www.amazon.com/gp/product/B0GFXZ8C6K
+  amazon_es: https://www.amazon.com/dp/product/B0GJQWX8TJ
+  goodreads: https://www.goodreads.com/book/show/246517883-liber-umbrae

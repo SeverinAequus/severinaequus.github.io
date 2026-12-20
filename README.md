@@ -10,14 +10,21 @@ Source for [scientific-illuminism.org](https://scientific-illuminism.org/), the 
 | `_layouts/default.html` | The frame around every page: the header and menu, the license footer, the page-transition veil, and the page's theme. |
 | `_layouts/list.html` | The shared layout for list subpages (Media, Occult, Relationship, Other, Autobiography). |
 | `_includes/` | Page decorations (the Relationship page's hearts and unicorn, the Autobiography page's embers) and the 3D spine of Liber Luminis on the home page. |
+| `_includes/meta.html` | Everything in each page's `<head>` that describes it: title, description (the page's `summary:`), canonical https address, link-preview picture (`image:`, `image_alt:`), and schema.org structured data for the site, the author, the page and the two books. |
+| `_includes/list-records.html` | Collects a list page's entries; shared by `_layouts/list.html` and `llms.txt`. |
 | `_data/occult.yml`, `_data/other.yml` | Which essays in `_extra/` are listed on the Occult and Other pages instead of the Relationship page. |
 | `_data/videos.yml` | The YouTube videos on the YouTube page (`/youtube/`): the interview first, then oldest to newest. Add a video there when one is posted. |
+| `_data/summaries.yml`, `_data/titles.yml` | The one- or two-sentence summary under each essay, and the titles a file name can't carry ("FIGHT!"). Both also go into the PDFs, the structured data and `llms.txt`. |
+| `_data/books.yml` | The two books' facts for the structured data and `llms.txt`; the home and Books pages say them in their own words. |
 | `assets/js/videos.js` | The YouTube page: a thumbnail turns into the YouTube player when clicked. |
 | `assets/js/entry-list.js` | Browser-side behavior for list subpages: the filter box, copy-link buttons, and the Listen/Watch players. |
 | `assets/js/site.js` | Behavior on every page: the fade between pages, the home page candle, the unicorn. |
 | `assets/css/site.css` | The whole look: one theme per page (`home`, `media`, `occult`, `love`, `other`, `athanore`, `video`), list entries, players, and the home page. |
 | `assets/img/shelf/`, `tools/slice_bookshelf.py` | The home page bookshelf: one picture cut by the script into a base and one image per book, so each book can hop on hover. A new picture needs the script's book boxes measured again, and its CSS output pasted into `site.css`. |
 | `assets/img/` | Book covers, the candle, and the Liber Luminis spine. |
+| `sitemap.xml`, `robots.txt`, `llms.txt` | For crawlers and AI tools, not linked in any page's visible text (every page's `<head>` points to `llms.txt`): every page and essay; the sitemap's address; the site described in plain text with each essay's summary. All three are built from the same data as the pages. |
+| `assets/img/og/`, `tools/make_previews.py` | The 1200x630 link-preview pictures (Facebook and others), one per page. Run the script again after changing a source picture. |
+| `tools/pdf_metadata.py` | Copies each essay's title (as its list page shows it), author and summary into its PDF. Run it on a built site after adding or retitling an essay; `--check` lists what differs. |
 | `player.html` | Stand-alone page that plays an essay's video or audio (`?type=video\|audio&src=…&title=…`). List pages now play media inline; this page stays so links shared before keep working. |
 | `deploy.ps1` | Copies an essay's documents into its subpage directory and uploads its media to that subpage's GitHub release (see below). Not published to the site. |
 | `TODO.md` | Improvements we've tabled. Not published to the site. |

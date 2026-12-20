@@ -1,0 +1,71 @@
+{%- comment -%}
+  Everything in <head> that describes the page to search engines, AI tools
+  and link previews (Facebook, X, chat apps). It replaces jekyll-seo-tag,
+  which took descriptions from the page text and stamped every page with
+  the build time as its publishing date.
+
+  Front matter it reads:
+    title       the page's name; the home page shows the site title alone
+    summary     one sentence about the page: the description everywhere
+    image       its preview picture, 1200x630, made by tools/make_previews.py
+                (default /assets/img/og/home.jpg)
+    image_alt   what that picture shows
+
+  The structured data (schema.org JSON-LD) names the site, Severin Aequus
+  as its author, the page, and on the home and Books pages the two books
+  (_data/books.yml). List pages and the YouTube page add their own list of
+  essays or videos in the page itself.
+{%- endcomment -%}
+{%- assign home_url = "/" | absolute_url -%}
+{%- assign url = page.url | absolute_url -%}
+{%- if page.url == "/" -%}{%- assign full_title = site.title -%}{%- else -%}{%- assign full_title = page.title | append: " | " | append: site.title -%}{%- endif -%}
+{%- assign desc = page.summary | default: site.description | strip_html | normalize_whitespace -%}
+{%- assign image = page.image | default: "/assets/img/og/home.jpg" | absolute_url -%}
+{%- assign image_alt = page.image_alt | default: "Liber Luminis and Liber Umbrae on iron book stands on an old wooden desk, a candle between them" -%}
+{%- assign channel = "https://www.youtube.com/@scientific-illuminism" -%}
+  <title>{{ full_title | escape }}</title>
+  <meta name="description" content="{{ desc | escape }}">
+  <meta name="author" content="Severin Aequus">
+  <link rel="canonical" href="{{ url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ desc | escape }}">
+  <meta property="og:url" content="{{ url }}">
+  <meta property="og:image" content="{{ image }}">
+  <meta property="og:image:secure_url" content="{{ image }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ image_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+  <meta name="twitter:description" content="{{ desc | escape }}">
+  <meta name="twitter:image" content="{{ image }}">
+  <meta name="twitter:image:alt" content="{{ image_alt | escape }}">
+  <link rel="alternate" type="text/plain" title="This site, for AI tools" href="{{ '/llms.txt' | relative_url }}">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "@id": {{ home_url | append: "#website" | jsonify }}, "url": {{ home_url | jsonify }},
+     "name": {{ site.title | jsonify }}, "description": {{ site.description | jsonify }}, "inLanguage": "en-US",
+     "author": {"@id": {{ home_url | append: "#severin" | jsonify }}}},
+    {"@type": "Person", "@id": {{ home_url | append: "#severin" | jsonify }}, "name": "Severin Aequus", "url": {{ home_url | jsonify }},
+     "description": "Technical and social ethicist, just trying to make the world a somewhat more tolerable nightmare.",
+     "sameAs": [{{ channel | jsonify }}]},
+    {"@type": {% if page.layout == "list" or page.url == "/youtube/" %}"CollectionPage"{% else %}"WebPage"{% endif %}, "@id": {{ url | jsonify }}, "url": {{ url | jsonify }},
+     "name": {{ page.title | default: site.title | jsonify }}, "description": {{ desc | jsonify }}, "inLanguage": "en-US",
+     "isPartOf": {"@id": {{ home_url | append: "#website" | jsonify }}}, "author": {"@id": {{ home_url | append: "#severin" | jsonify }}},
+     "primaryImageOfPage": {"@type": "ImageObject", "url": {{ image | jsonify }}, "width": 1200, "height": 630}}
+    {%- if page.url == "/" or page.url == "/books/" %}
+    {%- for b in site.data.books %},
+    {"@type": "Book", "@id": {{ "/books/" | absolute_url | append: "#" | append: b.id | jsonify }}, "name": {{ b.name | jsonify }},
+     "url": {{ "/books/" | absolute_url | append: "#" | append: b.id | jsonify }}, "description": {{ b.blurb | jsonify }},
+     "image": {{ b.cover | absolute_url | jsonify }}, "inLanguage": "en", "author": {"@id": {{ home_url | append: "#severin" | jsonify }}},
+     "isPartOf": {"@type": "BookSeries", "name": "The Libri", "url": "https://www.amazon.com/dp/B0GGJ1W3NF"},
+     "sameAs": [{{ b.amazon | jsonify }}, {{ b.goodreads | jsonify }}],
+     "workTranslation": {"@type": "Book", "name": {{ b.name | jsonify }}, "inLanguage": "es", "url": {{ b.amazon_es | jsonify }}}}
+    {%- endfor %}
+    {%- endif %}
+  ]}
+  </script>

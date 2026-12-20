@@ -5,6 +5,8 @@ permalink: /youtube/
 redirect_from: /videos/
 theme: video
 summary: Talks and an interview from the Scientific Illuminism Institute channel.
+image: /assets/img/og/youtube.jpg
+image_alt: "Light & Shadow: Dr. Teresa Burns and Severin Aequus either side of Liber Luminis and Liber Umbrae"
 ---
 {%- comment -%}
   The videos come from _data/videos.yml. Each shows as its YouTube thumbnail
@@ -54,4 +56,20 @@ summary: Talks and an interview from the Scientific Illuminism Institute channel
   <p class="video-channel"><a href="{{ channel }}" target="_blank" rel="noopener">The whole channel on YouTube</a></p>
 </div>
 
+{%- comment -%} The videos as schema.org VideoObjects, for search engines: length "1:05:13" becomes PT1H5M13S. {%- endcomment %}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ItemList", "@id": {{ page.url | absolute_url | append: "#videos" | jsonify }}, "name": "Videos", "itemListElement": [
+{%- for v in site.data.videos %}
+  {%- assign parts = v.length | split: ":" -%}
+  {%- if parts.size == 3 -%}{%- capture dur -%}PT{{ parts[0] | plus: 0 }}H{{ parts[1] | plus: 0 }}M{{ parts[2] | plus: 0 }}S{%- endcapture -%}
+  {%- else -%}{%- capture dur -%}PT{{ parts[0] | plus: 0 }}M{{ parts[1] | plus: 0 }}S{%- endcapture -%}{%- endif -%}
+  {%- if v.thumb %}{% assign thumb = v.thumb | absolute_url %}{% else %}{% assign thumb = "https://i.ytimg.com/vi/" | append: v.id | append: "/maxresdefault.jpg" %}{% endif %}
+  {"@type": "ListItem", "position": {{ forloop.index }}, "item": {"@type": "VideoObject", "name": {{ v.title | jsonify }},
+   "description": {{ v.summary | default: v.title | jsonify }}, "uploadDate": "{{ v.date | date: '%Y-%m-%d' }}", "duration": "{{ dur }}",
+   "thumbnailUrl": {{ thumb | jsonify }}, "url": {{ "https://www.youtube.com/watch?v=" | append: v.id | jsonify }},
+   "embedUrl": {{ "https://www.youtube.com/embed/" | append: v.id | jsonify }}{% if v.restricted %}, "isFamilyFriendly": false{% endif %},
+   "author": {"@id": {{ "/#severin" | absolute_url | jsonify }}}}}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]}
+</script>
 <script src="{{ '/assets/js/videos.js' | relative_url }}" defer></script>

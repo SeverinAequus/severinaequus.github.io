@@ -1,0 +1,55 @@
+{%- comment -%}
+  The entries a list page shows, for _layouts/list.html and llms.txt:
+  including it with p= set to a list page sets `records`, sorted,
+  each "<sort key> <base>|<rank><ext>|<url>", plus `source`, `release` and
+  `coll`. The front matter it reads (source, only, except, order) is
+  described in _layouts/list.html. A base name can have several records,
+  best format first; the first one per sort key is the one linked.
+{%- endcomment -%}
+{%- assign p = include.p -%}
+{%- assign source = p.source | default: p.collection -%}
+{%- assign release = p.release | default: source -%}
+{%- assign coll = site.collections | where: "label", source | first -%}
+{%- assign only = nil -%}{%- if p.only -%}{%- assign only = site.data[p.only] -%}{%- endif -%}
+{%- assign except = "" | split: "" -%}{%- for n in p.except -%}{%- assign except = except | concat: site.data[n] -%}{%- endfor -%}
+{%- assign order = p.order -%}{%- unless order -%}{%- assign order = "" | split: "" -%}{%- endunless -%}
+{%- assign records = "" | split: "" -%}
+
+{%- assign lines = "" | split: "" -%}
+{%- for f in coll.files -%}
+  {%- assign ext = f.extname | downcase -%}
+  {%- if ext == ".pdf" or ext == ".txt" -%}
+    {%- assign base_len = f.name.size | minus: f.extname.size -%}
+    {%- assign base = f.name | slice: 0, base_len -%}
+    {%- if ext == ".pdf" -%}{%- assign rank = "2" -%}{%- else -%}{%- assign rank = "3" -%}{%- endif -%}
+    {%- capture line -%}{{ base }}|{{ rank }}{{ ext }}|/{{ coll.label }}/{{ f.name }}{%- endcapture -%}
+    {%- assign lines = lines | push: line -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for d in coll.docs -%}
+  {%- assign name = d.path | split: "/" | last -%}
+  {%- assign ext = name | slice: -3, 3 | downcase -%}
+  {%- if ext == ".md" and d.url != p.url -%}
+    {%- assign base_len = name.size | minus: 3 -%}
+    {%- assign base = name | slice: 0, base_len -%}
+    {%- capture line -%}{{ base }}|1.md|{{ d.url }}{%- endcapture -%}
+    {%- assign lines = lines | push: line -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- for line in lines -%}
+  {%- assign line = line | strip -%}
+  {%- if line == "" -%}{%- continue -%}{%- endif -%}
+  {%- assign base = line | split: "|" | first -%}
+  {%- if only and only contains base -%}{%- else -%}{%- if only -%}{%- continue -%}{%- endif -%}{%- endif -%}
+  {%- if except contains base -%}{%- continue -%}{%- endif -%}
+  {%- assign key = "" -%}
+  {%- for o in order -%}
+    {%- if o == base -%}{%- assign pos = forloop.index | prepend: "000" | slice: -3, 3 -%}{%- assign key = "0" | append: pos -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if key == "" -%}{%- assign key = base | replace: "_", " " | downcase | replace: " ", "!" | prepend: "1" -%}{%- endif -%}
+  {%- assign rec = key | append: " " | append: line -%}
+  {%- assign records = records | push: rec -%}
+{%- endfor -%}
+
+{%- assign records = records | sort -%}
