@@ -33,3 +33,20 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install python-docx pypdf
   - Keep the `.txt` next to the `.pdf`. The list layout links the best format.
 - New essays may need entries in the script's per-essay tables (missing year,
   subtitle, script formatting). Check new lead-in labels and list styles too.
+
+## Site search (planned, not built)
+
+The user wants visitors to be able to search the essays' contents; we will come
+back to it. Agreed direction (2026-12-20): **Pagefind** (free, open source), not
+Google Programmable Search, which shows ads, only finds what Google has crawled,
+and sends searches to Google.
+
+- A `tools/` script extracts each essay's text (from the PDF, or the `.txt` where
+  there is one) and feeds it to Pagefind's Node API as custom records (title,
+  PDF url, section). The generated index is committed, so GitHub Pages needs no
+  build changes.
+- Results show the title and the matching sentence and link to the PDF. The index
+  is split into chunks, so a search downloads only what it needs.
+- The index must be rebuilt whenever essays are added or changed.
+- Still to decide with the user: the search box goes on the home page, in the
+  menu, or both.
