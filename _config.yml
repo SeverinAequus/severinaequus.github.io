@@ -2,6 +2,9 @@ theme: jekyll-theme-minimal
 title: The Publications of Severin Aequus
 description: Descriptions of, and links to, all available media created by Severin Aequus.
 repository: SeverinAequus/severinaequus.github.io
+# The site's own address. Without it GitHub Pages fills in http://, and the
+# /videos/ redirect and the canonical links in every page would use it.
+url: https://scientific-illuminism.org
 exclude:
   - README.md
   - TODO.md
