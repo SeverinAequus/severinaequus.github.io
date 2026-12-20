@@ -1,0 +1,9 @@
+---
+layout: null
+sitemap: false
+---
+# Everything may be crawled. The sitemap lists every page and essay.
+User-agent: *
+Allow: /
+
+Sitemap: {{ "/sitemap.xml" | absolute_url }}

@@ -1,0 +1,43 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  The sitemap for search engines, at /sitemap.xml; robots.txt points to it.
+  Nothing on the site links here. It lists every page (leave one out with
+  `sitemap: false` in its front matter; redirect pages are left out by
+  jekyll-redirect-from) and every essay file in the collections, picking the
+  same format a list page links: a page made from .md first, then .pdf,
+  then .txt. player.html is a bare media player that nothing links to.
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.html_pages %}
+  {%- if p.sitemap == false or p.url == "/player.html" or p.url == "/404.html" %}{% continue %}{% endif %}
+  <url><loc>{{ p.url | absolute_url | xml_escape }}</loc></url>
+{%- endfor %}
+{%- for c in site.collections %}
+  {%- unless c.output %}{% continue %}{% endunless %}
+  {%- assign md = "" | split: "" %}
+  {%- for d in c.docs %}
+    {%- if d.sitemap == false %}{% continue %}{% endif %}
+  <url><loc>{{ d.url | absolute_url | xml_escape }}</loc></url>
+    {%- assign name = d.path | split: "/" | last %}
+    {%- assign md = md | push: name %}
+  {%- endfor %}
+  {%- for f in c.files %}
+    {%- assign ext = f.extname | downcase %}
+    {%- unless ext == ".pdf" or ext == ".txt" %}{% continue %}{% endunless %}
+    {%- assign base_len = f.name.size | minus: f.extname.size %}
+    {%- assign base = f.name | slice: 0, base_len %}
+    {%- assign md_name = base | append: ".md" %}
+    {%- if md contains md_name %}{% continue %}{% endif %}
+    {%- if ext == ".txt" %}
+      {%- assign pdf_name = base | append: ".pdf" %}
+      {%- assign has_pdf = c.files | where: "name", pdf_name | size %}
+      {%- if has_pdf > 0 %}{% continue %}{% endif %}
+    {%- endif %}
+  <url><loc>{{ "/" | append: c.label | append: "/" | append: f.name | absolute_url | xml_escape }}</loc></url>
+  {%- endfor %}
+{%- endfor %}
+</urlset>
