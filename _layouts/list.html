@@ -84,7 +84,7 @@ layout: default
     {%- assign count = count | plus: 1 -%}
     {%- assign fields = r | remove_first: k | remove_first: " " | split: "|" -%}
     {%- assign base = fields[0] -%}{%- assign ext = fields[1] | slice: 1, 4 -%}{%- assign url = fields[2] | relative_url -%}
-    {%- assign title = page.titles[base] | default: base | replace: "_", " " -%}
+    {%- assign title = page.titles[base] | default: site.data.titles[base] | default: base | replace: "_", " " -%}
     {%- assign id = base | slugify -%}
     {%- if ext == ".md" -%}{%- assign has_md = true -%}{%- assign tgt = "" -%}
     {%- else -%}{%- if ext == ".pdf" -%}{%- assign has_pdf = true -%}{%- else -%}{%- assign has_txt = true -%}{%- endif -%}{%- assign tgt = ' target="_blank" rel="noopener"' -%}{%- endif %}

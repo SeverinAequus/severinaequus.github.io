@@ -1,0 +1,10 @@
+# Titles for the list pages where the file name can't carry the essay's own
+# title (punctuation, apostrophes). Key: the file's base name. A page's own
+# `titles:` front matter wins over this. tools/pdf_metadata.py copies the
+# titles the list pages show into the PDFs, so set them here, not in the PDF.
+
+7_Reasons_You_Are_Not_Living_Up_To_Your_Potential: "7 Reasons You're Not Living Up To Your Potential"
+Am_I_Ready_to_Start_a_New_Relationship: "Am I Ready to Start a New Relationship?"
+FIGHT: "FIGHT!"
+Gematria_and_Isopsephy: "Gematria & Isopsephy"
+Is_It_Necessary_To_Have_Rules_In_a_Relationship: "Is It Necessary To Have Rules In a Relationship?"
