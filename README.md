@@ -25,7 +25,7 @@ Source for [scientific-illuminism.org](https://scientific-illuminism.org/), the 
 | `sitemap.xml`, `robots.txt`, `llms.txt` | For crawlers and AI tools, not linked in any page's visible text (every page's `<head>` points to `llms.txt`): every page and essay; the sitemap's address; the site described in plain text with each essay's summary. All three are built from the same data as the pages. |
 | `assets/img/og/`, `tools/make_previews.py` | The 1200x630 link-preview pictures (Facebook and others), one per page. Run the script again after changing a source picture. |
 | `tools/pdf_metadata.py` | Copies each essay's title (as its list page shows it), author and summary into its PDF. Run it on a built site after adding or retitling an essay; `--check` lists what differs. |
-| `player.html` | Stand-alone page that plays an essay's video or audio (`?type=video\|audio&src=…&title=…`). List pages now play media inline; this page stays so links shared before keep working. |
+| `player.html` | Redirects to the home page. It used to be a stand-alone media player; the list pages play media inline now. |
 | `deploy.ps1` | Copies an essay's documents into its subpage directory and uploads its media to that subpage's GitHub release (see below). Not published to the site. |
 | `TODO.md` | Improvements we've tabled. Not published to the site. |
 
