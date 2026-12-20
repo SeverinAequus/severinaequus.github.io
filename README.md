@@ -16,6 +16,7 @@ Source for [scientific-illuminism.org](https://scientific-illuminism.org/), the 
 | `assets/js/entry-list.js` | Browser-side behavior for list subpages: the filter box, copy-link buttons, and the Listen/Watch players. |
 | `assets/js/site.js` | Behavior on every page: the fade between pages, the home page candle, the unicorn. |
 | `assets/css/site.css` | The whole look: one theme per page (`home`, `media`, `occult`, `love`, `other`, `athanore`, `video`), list entries, players, and the home page. |
+| `assets/img/shelf/`, `tools/slice_bookshelf.py` | The home page bookshelf: one picture cut by the script into a base and one image per book, so each book can hop on hover. A new picture needs the script's book boxes measured again, and its CSS output pasted into `site.css`. |
 | `assets/img/` | Book covers, the candle, and the Liber Luminis spine. |
 | `player.html` | Stand-alone page that plays an essay's video or audio (`?type=video\|audio&src=…&title=…`). List pages now play media inline; this page stays so links shared before keep working. |
 | `deploy.ps1` | Copies an essay's documents into its subpage directory and uploads its media to that subpage's GitHub release (see below). Not published to the site. |

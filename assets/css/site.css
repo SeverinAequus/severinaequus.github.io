@@ -347,32 +347,24 @@ img { max-width: 100%; }
 .section-title { margin: 0 0 8px; font-family: 'Marcellus', serif; font-weight: 400; font-size: 40px; color: #EDE3CC; }
 .section-lede { margin: 0 0 56px; max-width: 58ch; color: #BFB39D; }
 .shelf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px; }
-.shelf { flex: 0 0 auto; display: flex; align-items: flex-end; gap: 10px; padding: 0 28px; border-bottom: 18px solid #4A3522; filter: drop-shadow(0 18px 18px rgba(0,0,0,0.55)); }
-.spine { display: flex; align-items: center; justify-content: center; border-radius: 4px 4px 0 0; text-decoration: none; transition: transform .35s ease; }
-.spine:hover { transform: translateY(-14px); text-decoration: none; }
-.spine span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Marcellus', serif; letter-spacing: 0.04em; }
-.spine.s-media { width: 96px; height: 340px; background: linear-gradient(90deg, #CDBF9E, #EFE5CC 35%, #E3D6B6 70%, #BCAE8C); color: #5E4512; box-shadow: inset 0 18px 0 -12px #A8853A, inset 0 -18px 0 -12px #A8853A; font-size: 22px; }
-.spine.s-occult { width: 86px; height: 310px; background: linear-gradient(90deg, #0E0E10, #2A2A2E 40%, #1C1C1F 70%, #09090A); color: #C9CDD3; box-shadow: inset 0 18px 0 -12px #8D9198, inset 0 -18px 0 -12px #8D9198; font-size: 21px; }
-.spine.s-love { width: 90px; height: 326px; background: linear-gradient(90deg, #C8006E, #FF5FC1 35%, #E14BFF 70%, #8F4BFF); color: #FFFFFF; box-shadow: inset 0 18px 0 -12px #FFE14D, inset 0 -18px 0 -12px #1FD6FF; font-size: 21px; }
-.spine.s-other { width: 70px; height: 296px; background: linear-gradient(90deg, #2E1060, #6E40B5 40%, #52238F 70%, #2E1060); color: #EFE6FF; box-shadow: inset 0 18px 0 -12px #B8913A, inset 0 -18px 0 -12px #B8913A; font-size: 19px; }
-.spine.s-video { width: 74px; height: 300px; background: linear-gradient(90deg, #120708, #3A0D10 40%, #2A090B 70%, #120708); color: #EDE3CC; box-shadow: inset 0 18px 0 -12px #B3262B, inset 0 -18px 0 -12px #B3262B; font-size: 20px; }
-.spine.s-bio { width: 78px; height: 280px; background: linear-gradient(90deg, #2A0E08, #6E2716 40%, #5A1E12 70%, #2A0E08); color: #F2C48A; box-shadow: inset 0 18px 0 -12px #C87533, inset 0 -18px 0 -12px #C87533; font-size: 20px; }
-.spine:hover { color: inherit; }
-.spine.s-other:hover { color: #EFE6FF; } .spine.s-media:hover { color: #5E4512; } .spine.s-occult:hover { color: #C9CDD3; } .spine.s-love:hover { color: #FFFFFF; } .spine.s-bio:hover { color: #F2C48A; } .spine.s-video:hover { color: #EDE3CC; }
-.leaner { width: 60px; height: 250px; margin-left: 18px; background: linear-gradient(90deg, #4A3A28, #6B5538 50%, #3E3020); border-radius: 3px 3px 0 0; transform: rotate(-9deg); transform-origin: bottom left; }
+/* The bookshelf is one picture cut in pieces by tools/slice_bookshelf.py: a
+   base (wall, shelf, the leaning book) and each book laid over it in its own
+   place, as a percentage of the picture, so the whole shelf scales as one. */
+.shelf { position: relative; flex: 0 1 680px; min-width: 0; aspect-ratio: 1200 / 643; }
+.shelf-base { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 22%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 22%, #000 86%, transparent); mask-composite: intersect; }
+.spine { position: absolute; display: block; transition: transform .35s ease; }
+.spine img { display: block; width: 100%; height: 100%; }
+.spine:hover, .spine:focus-visible { transform: translateY(-4.5%); }
+.shelf .s-media { left: 7.297%; top: 6.100%; width: 13.076%; height: 85.839%; }
+.shelf .s-occult { left: 21.074%; top: 13.943%; width: 12.084%; height: 77.996%; }
+.shelf .s-love { left: 33.859%; top: 10.131%; width: 12.843%; height: 81.808%; }
+.shelf .s-other { left: 47.285%; top: 17.647%; width: 10.041%; height: 74.292%; }
+.shelf .s-bio { left: 58.144%; top: 21.460%; width: 10.917%; height: 70.479%; }
+.shelf .s-video { left: 69.761%; top: 16.558%; width: 10.391%; height: 75.381%; }
 .shelf-key { flex: 1 1 340px; min-width: 0; display: grid; gap: 26px; margin: 0; }
 .shelf-key dt { font-family: 'Marcellus', serif; font-size: 22px; }
 .shelf-key dt a { color: inherit; }
 .shelf-key dd { margin: 4px 0 0; font-size: 18px; color: #BFB39D; }
-@media (max-width: 600px) {
-  .shelf { gap: 6px; padding: 0 12px; }
-  .spine.s-media { width: 62px; height: 250px; font-size: 18px; }
-  .spine.s-occult { width: 56px; height: 228px; font-size: 17px; }
-  .spine.s-love { width: 58px; height: 240px; font-size: 17px; }
-  .spine.s-other { width: 48px; height: 218px; font-size: 15px; }
-  .spine.s-bio { width: 52px; height: 206px; font-size: 16px; }
-  .spine.s-video { width: 50px; height: 222px; font-size: 16px; }
-  .leaner { display: none; }
 }
 
 .oracle { padding: 100px 5vw 120px; background: #2E2117; }
