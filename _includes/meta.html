@@ -18,7 +18,8 @@
 {%- endcomment -%}
 {%- assign home_url = "/" | absolute_url -%}
 {%- assign url = page.url | absolute_url -%}
-{%- if page.url == "/" -%}{%- assign full_title = site.title -%}{%- else -%}{%- assign full_title = page.title | append: " | " | append: site.title -%}{%- endif -%}
+{%- comment -%} The home page goes by the site title everywhere; other pages by their own title (and "<title> | <site title>" in the tab). {%- endcomment -%}
+{%- if page.url == "/" -%}{%- assign name = site.title -%}{%- assign full_title = site.title -%}{%- else -%}{%- assign name = page.title -%}{%- assign full_title = page.title | append: " | " | append: site.title -%}{%- endif -%}
 {%- assign desc = page.summary | default: site.description | strip_html | normalize_whitespace -%}
 {%- assign image = page.image | default: "/assets/img/og/home.jpg" | absolute_url -%}
 {%- assign image_alt = page.image_alt | default: "Liber Luminis and Liber Umbrae on iron book stands on an old wooden desk, a candle between them" -%}
@@ -30,7 +31,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.title | escape }}">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:title" content="{{ name | escape }}">
   <meta property="og:description" content="{{ desc | escape }}">
   <meta property="og:url" content="{{ url }}">
   <meta property="og:image" content="{{ image }}">
@@ -40,7 +41,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ image_alt | escape }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+  <meta name="twitter:title" content="{{ name | escape }}">
   <meta name="twitter:description" content="{{ desc | escape }}">
   <meta name="twitter:image" content="{{ image }}">
   <meta name="twitter:image:alt" content="{{ image_alt | escape }}">
@@ -54,7 +55,7 @@
      "description": "Technical and social ethicist, just trying to make the world a somewhat more tolerable nightmare.",
      "sameAs": [{{ channel | jsonify }}]},
     {"@type": {% if page.layout == "list" or page.url == "/youtube/" %}"CollectionPage"{% else %}"WebPage"{% endif %}, "@id": {{ url | jsonify }}, "url": {{ url | jsonify }},
-     "name": {{ page.title | default: site.title | jsonify }}, "description": {{ desc | jsonify }}, "inLanguage": "en-US",
+     "name": {{ name | jsonify }}, "description": {{ desc | jsonify }}, "inLanguage": "en-US",
      "isPartOf": {"@id": {{ home_url | append: "#website" | jsonify }}}, "author": {"@id": {{ home_url | append: "#severin" | jsonify }}},
      "primaryImageOfPage": {"@type": "ImageObject", "url": {{ image | jsonify }}, "width": 1200, "height": 630}}
     {%- if page.url == "/" or page.url == "/books/" %}
