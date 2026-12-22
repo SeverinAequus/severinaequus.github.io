@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en-US">
+{%- comment -%}
+  What jekyll-redirect-from publishes at a redirect_from address. Same as
+  the plugin's own template, but it keeps the #fragment, so old links to a
+  single essay (/extra/#name-of-essay) still scroll to it. Without
+  JavaScript the refresh below redirects to the top of the page.
+{%- endcomment %}
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting&hellip;</title>
+  <link rel="canonical" href="{{ page.redirect.to | escape }}">
+  <script>location.replace({{ page.redirect.to | jsonify }} + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ page.redirect.to | escape }}"></noscript>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <h1>Redirecting&hellip;</h1>
+  <a href="{{ page.redirect.to | escape }}">Click here if you are not redirected.</a>
+</body>
+</html>

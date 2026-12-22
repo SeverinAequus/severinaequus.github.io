@@ -35,6 +35,8 @@ defaults:
     values: { layout: default }
 
 # redirect_from in a page's front matter keeps an old address working
-# (the YouTube page moved from /videos/ to /youtube/).
+# (the YouTube page moved from /videos/ to /youtube/, and the Relationship
+# Essays page from /extra/ to /relationships/; its PDFs are still at /extra/).
+# _layouts/redirect.html is the page left at the old address.
 plugins:
   - jekyll-redirect-from

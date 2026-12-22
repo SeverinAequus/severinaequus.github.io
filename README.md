@@ -6,7 +6,7 @@ Source for [scientific-illuminism.org](https://scientific-illuminism.org/), the 
 
 | Path | What it is |
 | --- | --- |
-| `_home/`, `_books/`, `_media/`, `_occult/`, `_extra/`, `_other/`, `_bio/`, `_youtube/` | The subpages. Each one is a Jekyll collection: a directory named `_<name>` with an `index.html`, published at `/<name>/` (the home page at `/`). |
+| `_home/`, `_books/`, `_media/`, `_occult/`, `_extra/`, `_other/`, `_bio/`, `_youtube/` | The subpages. Each one is a Jekyll collection: a directory named `_<name>` with an `index.html`, published at `/<name>/` (the home page at `/`). The exception is the Relationship page: it lives in `_extra/` and is published at `/relationships/`, while its PDFs stay at `/extra/`. The old page address, `/extra/`, redirects. |
 | `_layouts/default.html` | The frame around every page: the header and menu, the license footer, the page-transition veil, and the page's theme. |
 | `_layouts/list.html` | The shared layout for list subpages (Media, Occult, Relationship, Other, Autobiography). |
 | `_includes/` | Page decorations (the Relationship page's hearts and unicorn, the Autobiography page's embers) and the 3D spine of Liber Luminis on the home page. |
@@ -82,7 +82,7 @@ Use underscores, not spaces, in file names. An essay's document in the repo and 
 Every entry gets a URL fragment built from its file name:
 
 ```
-https://scientific-illuminism.org/extra/#name-of-essay
+https://scientific-illuminism.org/relationships/#name-of-essay
 ```
 
 Opening that link scrolls to the essay, clearing the filter if it was hiding it. The copy icon next to each title copies that link.
