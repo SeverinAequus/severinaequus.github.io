@@ -7,6 +7,7 @@
   Front matter it reads:
     title       the page's name; the home page shows the site title alone
     summary     one sentence about the page: the description everywhere
+                (an essay's comes from _data/summaries.yml)
     image       its preview picture, 1200x630, made by tools/make_previews.py
                 (default /assets/img/og/home.jpg)
     image_alt   what that picture shows
@@ -20,7 +21,8 @@
 {%- assign url = page.url | absolute_url -%}
 {%- comment -%} The home page goes by the site title everywhere; other pages by their own title (and "<title> | <site title>" in the tab). {%- endcomment -%}
 {%- if page.url == "/" -%}{%- assign name = site.title -%}{%- assign full_title = site.title -%}{%- else -%}{%- assign name = page.title -%}{%- assign full_title = page.title | append: " | " | append: site.title -%}{%- endif -%}
-{%- assign desc = page.summary | default: site.description | strip_html | normalize_whitespace -%}
+{%- assign essay_summary = nil -%}{%- if page.layout == "essay" -%}{%- assign essay_summary = site.data.summaries[page.base] -%}{%- endif -%}
+{%- assign desc = page.summary | default: essay_summary | default: site.description | strip_html | normalize_whitespace -%}
 {%- assign image = page.image | default: "/assets/img/og/home.jpg" | absolute_url -%}
 {%- assign image_alt = page.image_alt | default: "Liber Luminis and Liber Umbrae on iron book stands on an old wooden desk, a candle between them" -%}
 {%- assign channel = "https://www.youtube.com/@scientific-illuminism" -%}
@@ -28,7 +30,7 @@
   <meta name="description" content="{{ desc | escape }}">
   <meta name="author" content="Severin Aequus">
   <link rel="canonical" href="{{ url }}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{% if page.layout == "essay" %}article{% else %}website{% endif %}">
   <meta property="og:site_name" content="{{ site.title | escape }}">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="{{ name | escape }}">
@@ -54,8 +56,8 @@
     {"@type": "Person", "@id": {{ home_url | append: "#severin" | jsonify }}, "name": "Severin Aequus", "url": {{ home_url | jsonify }},
      "description": "Technical and social ethicist, just trying to make the world a somewhat more tolerable nightmare.",
      "sameAs": [{{ channel | jsonify }}]},
-    {"@type": {% if page.layout == "list" or page.url == "/youtube/" %}"CollectionPage"{% else %}"WebPage"{% endif %}, "@id": {{ url | jsonify }}, "url": {{ url | jsonify }},
-     "name": {{ name | jsonify }}, "description": {{ desc | jsonify }}, "inLanguage": "en-US",
+    {"@type": {% if page.layout == "list" or page.url == "/youtube/" %}"CollectionPage"{% elsif page.layout == "essay" %}["WebPage", "Article"]{% else %}"WebPage"{% endif %}, "@id": {{ url | jsonify }}, "url": {{ url | jsonify }},
+     "name": {{ name | jsonify }}, {% if page.layout == "essay" %}"headline": {{ name | jsonify }}, {% if page.year.size == 4 %}"datePublished": {{ page.year | jsonify }}, {% endif %}"encoding": {"@type": "MediaObject", "contentUrl": {{ page.pdf | absolute_url | jsonify }}, "encodingFormat": "application/pdf"}, {% endif %}"description": {{ desc | jsonify }}, "inLanguage": "en-US",
      "isPartOf": {"@id": {{ home_url | append: "#website" | jsonify }}}, "author": {"@id": {{ home_url | append: "#severin" | jsonify }}},
      "primaryImageOfPage": {"@type": "ImageObject", "url": {{ image | jsonify }}, "width": 1200, "height": 630}}
     {%- if page.url == "/" or page.url == "/books/" %}

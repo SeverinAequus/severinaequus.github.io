@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- comment -%}
+  One essay as a web page. The pages that use it are made from the PDFs by
+  tools/essay_pages.py, which writes this front matter:
+    title, subtitle, year   what the PDF's title block says (year may be his
+                            age, in the childhood chapters)
+    base        the file's base name; its summary is in _data/summaries.yml
+    pdf         the PDF of the same essay
+    list        the list page that shows it, and list_title, its menu name
+    theme, image, image_alt   those of that list page
+{%- endcomment -%}
+<article class="essay">
+  <header class="essay-head">
+    <p class="essay-up"><a href="{{ page.list | relative_url }}#{{ page.base | slugify }}">Back to {{ page.list_title | escape }}</a></p>
+    <h1>{{ page.title | escape }}</h1>
+    {%- if page.subtitle %}
+    <p class="essay-subtitle">{{ page.subtitle }}</p>
+    {%- endif %}
+    <p class="essay-by">Severin Aequus{% if page.year %}<span class="essay-year">{% if page.year.size < 3 %}Age {% endif %}{{ page.year }}</span>{% endif %}</p>
+    <p class="essay-get"><a href="{{ page.pdf | relative_url }}" download>Download the PDF</a></p>
+  </header>
+  <div class="essay-text">
+{{ content }}
+  </div>
+  <footer class="essay-foot">
+    <a href="{{ page.pdf | relative_url }}" download>Download the PDF</a>
+    <a href="{{ page.list | relative_url }}">More from {{ page.list_title | escape }}</a>
+  </footer>
+</article>

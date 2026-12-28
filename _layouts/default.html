@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Marcellus&amp;family=Chewy&amp;family=Pinyon+Script&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400{% if page.layout == "essay" %};0,700;1,700{% endif %}&amp;family=Marcellus&amp;family=Chewy&amp;family=Pinyon+Script&amp;display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 {%- comment -%}
@@ -28,7 +28,8 @@
 <div class="page">
 <a class="skip-link" href="#content">Skip to content</a>
 <div class="veil" aria-hidden="true"></div>
-{%- if theme == "love" %}
+{%- if page.layout == "essay" %}
+{%- elsif theme == "love" %}
 {% include love-decor.html %}
 {%- elsif theme == "athanore" %}
 {% include athanore-decor.html %}
@@ -39,7 +40,7 @@
   <nav class="site-nav" aria-label="Site">
     <ul>
       {%- for d in nav_pages %}
-      <li><a href="{{ d.url | relative_url }}"{% if d.url == page.url %} aria-current="page"{% endif %}>{{ d.nav_title | default: d.title }}</a></li>
+      <li><a href="{{ d.url | relative_url }}"{% if d.url == page.url %} aria-current="page"{% elsif page.list and d.url == page.list %} aria-current="true"{% endif %}>{{ d.nav_title | default: d.title }}</a></li>
       {%- endfor %}
     </ul>
   </nav>

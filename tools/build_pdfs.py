@@ -18,6 +18,7 @@ years, subtitles, the play script).
 """
 import io, os, re, shutil, subprocess, sys, zipfile
 from docx import Document
+from docx.oxml.ns import qn
 from docx.shared import Pt, Twips
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
@@ -149,9 +150,9 @@ def body_par(doc, text, name, state):
         return p
     if (r := RULE_RE.match(s)):
         label = r.group(1) if r.lastindex else None
-        if label:   # labelled divider ("--- Q & A ---") -> section heading
+        if label:   # labeled divider ("--- Q & A ---") -> section heading
             return doc.add_paragraph(label, style="Heading 3")
-        p = doc.add_paragraph(style="Body Text")   # plain divider -> centred scene break
+        p = doc.add_paragraph(style="Body Text")   # plain divider -> centered scene break
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.add_run("*  *  *")
         return p
@@ -276,6 +277,11 @@ def build(repo, outdir, name):
     cp.title = title; cp.author = AUTHOR; cp.last_modified_by = AUTHOR
     cp.subject = ""; cp.keywords = ""; cp.comments = ""; cp.category = ""
 
+    # An East Asian Word option (in the template) that makes LibreOffice 26.8
+    # widen the space at every change of formatting to half an em.
+    for e in list(doc.settings.element.iter(qn("w:balanceSingleByteDoubleByteWidth"))):
+        e.getparent().remove(e)
+
     docx_path = os.path.join(outdir, name + ".docx")
     doc.save(docx_path)
     env = dict(os.environ, XDG_DATA_HOME=os.path.expanduser("~/.local/share"))
@@ -296,7 +302,7 @@ def fix_page_size(path, w=432, h=648):
         top = float(page.mediabox.top)
         box = RectangleObject([0, top - h, w, top])
         page.mediabox = box; page.cropbox = box
-    wr.add_metadata(r.metadata)
+    wr.add_metadata(r.metadata or {})
     with open(path, "wb") as f:
         wr.write(f)
 

@@ -3,7 +3,9 @@ layout: default
 ---
 {%- comment -%}
   Shared layout for list pages. It lists the .md, .pdf and .txt files in a
-  collection directory, one entry per base name, when the site is built. When
+  collection directory, one entry per base name, when the site is built. An
+  essay that also has a page of its own (<name>.html, made from the PDF by
+  tools/essay_pages.py) gets a Web link to it. When
   several formats share a base name, only the best one is linked: .md (opens
   as a page here), then .pdf, then .txt.
 
@@ -30,6 +32,9 @@ layout: default
 {%- include list-records.html p=page -%}
 {%- assign noun = page.noun | default: "essays" -%}
 
+{%- assign webs = "" | split: "" -%}
+{%- for d in coll.docs -%}{%- if d.layout == "essay" -%}{%- assign webs = webs | push: d.base -%}{%- endif -%}{%- endfor -%}
+{%- assign has_web = false -%}
 {%- assign count = 0 -%}{%- assign has_md = false -%}{%- assign has_pdf = false -%}{%- assign has_txt = false -%}
 {%- assign prev = "" -%}
 {%- assign ld_items = "" | split: "" -%}
@@ -46,6 +51,8 @@ layout: default
     {%- if ext == ".md" -%}{%- assign has_md = true -%}{%- assign tgt = "" -%}
     {%- else -%}{%- if ext == ".pdf" -%}{%- assign has_pdf = true -%}{%- else -%}{%- assign has_txt = true -%}{%- endif -%}{%- assign tgt = ' target="_blank" rel="noopener"' -%}{%- endif %}
     {%- assign summary = site.data.summaries[base] %}
+    {%- assign web = nil -%}
+    {%- if webs contains base -%}{%- assign has_web = true -%}{%- assign web_doc = coll.docs | where: "base", base | first -%}{%- assign web = web_doc.url | relative_url -%}{%- endif -%}
     {%- capture ld_item -%}
     {"@type": "ListItem", "position": {{ count }}, "item": {"@type": "CreativeWork", "name": {{ title | jsonify }},
      "url": {{ fields[2] | absolute_url | jsonify }}{% if ext == ".pdf" %}, "encodingFormat": "application/pdf"{% elsif ext == ".txt" %}, "encodingFormat": "text/plain"{% endif %},
@@ -57,7 +64,7 @@ layout: default
       <a class="entry-title" href="{{ url }}"{{ tgt }}>{{ title | escape }}</a>
       <button type="button" class="entry-copy" title="Copy link to this essay" aria-label="Copy link to {{ title | escape }}" hidden><svg viewBox="0 0 24 24" width="0.8em" height="0.8em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
       <span class="entry-leader" aria-hidden="true"></span>
-      <span class="entry-actions"><a href="{{ url }}"{{ tgt }}>Read</a></span>
+      <span class="entry-actions"><a href="{{ url }}"{{ tgt }}>Read</a>{% if web %}<a href="{{ web }}" aria-label="Web page of {{ title | escape }}">Web</a>{% endif %}</span>
     </div>
     {%- if summary %}
     <p class="entry-summary" id="{{ id }}-summary">{{ summary | escape }}</p>
@@ -96,6 +103,7 @@ layout: default
   {%- else %}
   Read opens the {{ page.noun_one | default: "essay" }} in a new tab{% if has_md %}, or as a page on this site{% endif %}.
   {%- endif %}
+  {%- if has_web %} Web opens it as a page on this site.{% endif %}
   Listen and Watch play right here, under the title.
 </p>
 </div>

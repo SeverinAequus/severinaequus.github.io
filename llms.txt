@@ -16,7 +16,7 @@ sitemap: false
 
 Severin Aequus: "Technical and social ethicist, just trying to make the world a somewhat more tolerable nightmare." All proceeds from the sales of the books are donated to the unhoused population of Austin, TX, or wherever is local to him at the time.
 
-Everything here is written by Severin himself, except where a piece says otherwise; then the AI model and version are usually named. The essays are PDFs; some also have a plain-text copy, linked below as "Plain text", which is the easiest form to read.
+Everything here is written by Severin himself, except where a piece says otherwise; then the AI model and version are usually named. The essays are PDFs; each also has a web page, linked below as "Web page", which is the easiest form to read. Some have a plain-text copy too.
 
 ## Books
 
@@ -42,9 +42,10 @@ Everything here is written by Severin himself, except where a piece says otherwi
   {%- assign base = fields[0] -%}
   {%- assign title = lp.titles[base] | default: site.data.titles[base] | default: base | replace: "_", " " -%}
   {%- assign summary = site.data.summaries[base] | normalize_whitespace -%}
+  {%- assign web = coll.docs | where: "base", base | first -%}
   {%- assign txt_name = base | append: ".txt" -%}
   {%- assign txt = coll.files | where: "name", txt_name | first %}
-- [{{ title }}]({{ fields[2] | absolute_url }}){% if summary != "" %}: {{ summary }}{% endif %}{% if txt and fields[1] != "3.txt" %} [Plain text]({{ "/" | append: coll.label | append: "/" | append: txt_name | absolute_url }}){% endif %}
+- [{{ title }}]({{ fields[2] | absolute_url }}){% if summary != "" %}: {{ summary }}{% endif %}{% if web %} [Web page]({{ web.url | absolute_url }}){% endif %}{% if txt and fields[1] != "3.txt" %} [Plain text]({{ "/" | append: coll.label | append: "/" | append: txt_name | absolute_url }}){% endif %}
 {%- endfor %}
 {%- endfor %}
 

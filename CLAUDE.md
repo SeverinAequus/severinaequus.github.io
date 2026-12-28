@@ -27,26 +27,64 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install python-docx pypdf
     differ in wording (`TITLE_FROM_FILENAME`).
   - The date line becomes the year only, and the time line is dropped.
   - "Severin Aequus" goes under the year on every PDF.
-  - All-caps lines and labelled `--- X ---` dividers use Heading 3.
-  - A plain dashed divider becomes a centred `*  *  *`.
+  - All-caps lines and labeled `--- X ---` dividers use Heading 3.
+  - A plain dashed divider becomes a centered `*  *  *`.
   - A `[HOST BRIEFING] … [END BRIEFING]` block is stripped.
   - Keep the `.txt` next to the `.pdf`. The list layout links the best format.
 - New essays may need entries in the script's per-essay tables (missing year,
   subtitle, script formatting). Check new lead-in labels and list styles too.
 
+## Essay PDFs from the books (`tools/book_pdfs.py`)
+
+Every essay PDF carries "Severin Aequus" and is tagged (headings, lists, notes).
+Where the text comes from, in this order (user's rule, 2026-12-28):
+
+1. The **hardcover 1.1** books: `cut` copies the pages, headers and all.
+2. The **1.2** manuscripts: `build` lays the chapter out like the hardcover, with
+   the same running heads (author on odd pages, book title on even).
+3. In no book yet (Addiction, both Wounded Angels; planned for *Lex Amoris*):
+   `name` puts the author's name under the year.
+
+- Don't cut pages with a plain page extractor: the whole book's tag text stays
+  hidden in the file. `cut` removes it.
+- The Glossary comes from Liber Umbrae 1.1 (pages 338-353), which has entries the
+  Luminis one lacks. The Last Will comes from Spiritus in Athanore.
+- Work on copies of the manuscripts; never edit the originals.
+- Afterwards run `tools/pdf_metadata.py` on a built site, compare the text with the
+  book, and look at the rendered pages.
+
+## Essay web pages (`tools/essay_pages.py`)
+
+Every essay PDF also has a web page: `_<collection>/<Name>.html`, made from the
+PDF's own tags and shown by `_layouts/essay.html`. Don't edit these pages by hand:
+the next run overwrites them. The lists link them as "Web"; the title and "Read"
+still open the PDF.
+
+After adding or changing a PDF, a title or a list:
+
+1. Build the site to a folder outside the repo (`jekyll build --destination <dir>`).
+2. `python tools/pdf_metadata.py <dir>`
+3. `python tools/essay_pages.py <dir> [Name ...] --report` (needs pymupdf and pyyaml)
+4. Build again and look at the pages, on a phone width too.
+
+- `--report` lists the text left out (should be only running heads and page numbers)
+  and every line break it kept.
+- Pictures need alt text in the script's `FIGURES` table.
+- If a page comes out in a jumbled order, the PDF's tags are scrambled (LibreOffice
+  does this to some lists). Add the essay to `BY_POSITION`, and compare the result
+  with the source document.
+- `SPLIT` in the script repairs words that Word cut in two ("T he"). A new essay may
+  need another entry.
+
 ## Site search (planned, not built)
 
-The user wants visitors to be able to search the essays' contents; we will come
-back to it. Agreed direction (2026-12-20): **Pagefind** (free, open source), not
-Google Programmable Search, which shows ads, only finds what Google has crawled,
-and sends searches to Google.
+Agreed direction (2026-12-27): one central search by meaning over the essays' full
+text, ranked by each essay's central theme. It replaces the earlier Pagefind plan
+(Pagefind matches words only) and the title filters on the list pages. See
+"Finding things" in `TODO.md`. It comes second to making browsing rewarding.
 
-- A `tools/` script extracts each essay's text (from the PDF, or the `.txt` where
-  there is one) and feeds it to Pagefind's Node API as custom records (title,
-  PDF url, section). The generated index is committed, so GitHub Pages needs no
-  build changes.
-- Results show the title and the matching sentence and link to the PDF. The index
-  is split into chunks, so a search downloads only what it needs.
+- An LLM may help build the index, but must not answer each search.
+- Depending on Cloudflare is fine.
+- Fallback: a box that sends the words to Google with
+  `site:scientific-illuminism.org` added. The user finds Google search too literal.
 - The index must be rebuilt whenever essays are added or changed.
-- Still to decide with the user: the search box goes on the home page, in the
-  menu, or both.
