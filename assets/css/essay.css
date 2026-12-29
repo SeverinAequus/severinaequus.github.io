@@ -41,8 +41,9 @@
 .essay-head { margin: 56px 0 48px; text-align: center; }
 .essay h1, .essay-text h2 { font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif; font-weight: 700; font-variant-caps: small-caps; line-height: 1.12; color: var(--heading); text-align: center; text-wrap: balance; }
 .essay h1 { margin: 0; font-size: clamp(38px, 5vw, 58px); overflow-wrap: break-word; }
-.essay-subtitle { margin: 10px 0 0; font-size: 24px; font-style: italic; color: var(--muted); }
-.essay-by { margin: 14px 0 0; color: var(--muted); }
+.essay p.essay-by { margin: 14px 0 0; font-size: 19px; color: var(--muted); }
+/* The next essay, where one page holds several. */
+.essay-text .essay-head { margin-top: 128px; }
 
 /* ------------------------------------------------------------------ text */
 

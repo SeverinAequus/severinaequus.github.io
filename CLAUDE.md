@@ -84,6 +84,11 @@ After adding or changing a PDF, a title or a list:
   again what essay.css sets. `python tools/check_essay_css.py <built site>` checks
   that (needs lxml and cssselect). So far there is one: `llm-chat.css`.
 - Titles are Cormorant Garamond bold small capitals, centered, as in the PDFs.
+- **The page's title is the one the essay prints (user's rule, 2026-12-29)**, never
+  the list's label. A label for several essays in one PDF ("Endgame and The Cosmic
+  Equation") belongs in the list only. Each further essay in the PDF (a heading with
+  a year or the author below) gets a title block of its own on the page. The script
+  prints "listed as …, titled …" wherever the two differ.
 - An essay that quotes an LLM conversation goes in the script's `CHATS` table: the
   speaker's name in bold italics on its own line, and an arrow (➤) in place of each
   emoji before a heading.

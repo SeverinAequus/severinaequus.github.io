@@ -4,8 +4,9 @@ layout: default
 {%- comment -%}
   One essay as a web page. The pages that use it are made from the PDFs by
   tools/essay_pages.py, which writes this front matter:
-    title, subtitle, year   what the PDF's title block says (year may be his
-                            age, in the childhood chapters)
+    title, year what the PDF's title block says (year may be his age, in the
+                childhood chapters). The list may name the entry otherwise,
+                when the PDF holds several essays.
     by          the authors, when Severin Aequus is not the only one
     styles      stylesheets this kind of essay adds to essay.css
     base        the file's base name; its summary is in _data/summaries.yml
@@ -35,9 +36,6 @@ layout: default
   </div>
   <header class="essay-head">
     <h1>{{ page.title | escape }}</h1>
-    {%- if page.subtitle %}
-    <p class="essay-subtitle">{{ page.subtitle }}</p>
-    {%- endif %}
     <p class="essay-by">{{ page.by | default: "Severin Aequus" | escape }}{% if page.year %} ~&nbsp;{% if page.year.size < 3 %}Age&nbsp;{% endif %}{{ page.year }}{% endif %}</p>
   </header>
   <div class="essay-text">

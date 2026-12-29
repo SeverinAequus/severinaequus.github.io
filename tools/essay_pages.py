@@ -79,6 +79,8 @@ BULLETS = "•▪◦○●➢❖✓‣∙·-–o"
 LABEL = re.compile(r"^\s*\(?(\d{1,3}|[A-Za-z]|[ivxlc]+)[.)]\s*")
 # Words that Word split in two, usually after a capital set in another run.
 SPLIT = re.compile(r"\b(T|C|t|Th) (he|here|hat[’']s|hina|ruth|IME|ONCLUSION|ey)\b|(?<=n) (?=[’']t\b)()()")
+# Titles whose words run together in the PDF.
+TITLES = {"Am Iready to start a new relationship?": "Am I Ready to Start a New Relationship?"}
 HEBREW = re.compile(r"[\u0590-\u05ff]+(?:[ /]+[\u0590-\u05ff]+)*")
 # What the title block may hold besides the title.
 BYLINE = re.compile(r"^(by\s+)?severin aequus( and .{2,30})?$", re.I)
@@ -475,7 +477,7 @@ class Essay:
 
     def heading_html(self, block):
         s = self.inline(self.heading(block), breaks=False, plain=("strong",))
-        return re.sub(r" (?=[’'][A-Za-z]|[!?]$)", "", s)
+        return re.sub(r" (?=[’'][A-Za-z ]|[!?]$|-\w)|(?<=Consort) (?=ing)", "", s)
 
     # ------------------------------------------------ layout on the page
     def place(self, block):
@@ -605,15 +607,33 @@ def pictures(path):
     return out
 
 
+def heads_essay(items, k):
+    """Is this the title of an essay: a heading with a year or the author below?"""
+    kind, b = items[k]
+    if kind != "block" or b.tag not in ("H1", "H2"):
+        return False
+    below = next((x for x in items[k + 1:] if x[0] != "block" or x[1].text), None)
+    return bool(below and below[0] == "block" and (YEAR.match(below[1].text) or BYLINE.match(below[1].text)))
+
+
+def essay_head(block):
+    """The title block of a further essay in the same PDF, as the layout prints the first."""
+    title, *lines = block
+    by = " ~&nbsp;".join(html.escape(x) for x in sorted(lines, key=lambda x: bool(YEAR.match(x))))
+    return f'<header class="essay-head">\n<h1>{title}</h1>\n<p class="essay-by">{by}</p>\n</header>'
+
+
 def convert(path, title):
     e = Essay(path, title)
     figures = pictures(path)
     items = [i for i in e.items]
     front = {}
 
-    # The title block: title, subtitle, year, name. The layout prints these.
+    # The title block: title, year, name. The layout prints these. The title is
+    # the one the essay prints, not the site's name for the entry, which may
+    # stand for several essays in one PDF.
     t, k = norm(title), 0
-    taken = []
+    taken, printed = [], []
     for k, (kind, b) in enumerate(items):
         if kind != "block":
             break
@@ -621,15 +641,10 @@ def convert(path, title):
         if not words:
             continue
         w = norm(words)
-        if len(w) > 3 and (w in t or SequenceMatcher(None, w, t).ratio() > 0.8 or (t in w and b.tag.startswith("H"))):
-            if w not in t:
-                front["pdf_title"] = words
-            if w.startswith(t) and w != t:
-                # The rest of a longer title goes under it.
-                full, n = e.heading_html(b), 0
-                while norm(full[:n]) != t:
-                    n += 1
-                front["subtitle"] = full[n:].strip()
+        if len(w) > 3 and (w in t or SequenceMatcher(None, w, t).ratio() > 0.8 or (t in w and b.tag.startswith("H"))
+                           or not printed and heads_essay(items, k)):
+            words = html.unescape(re.sub(r"<[^>]+>", "", e.heading_html(b)))
+            printed.append(TITLES.get(words, words))
         elif YEAR.match(words):
             front["year"] = words
         elif BYLINE.match(words):
@@ -639,15 +654,24 @@ def convert(path, title):
             break
         taken.append(k)
     rest = items[k:] if taken else items
+    if printed:
+        front["title"] = " - ".join(printed)
 
     chat, quotes = path.stem in CHATS, [norm(q) for q in QUOTES.get(path.stem, [])]
     if chat:
         front["styles"] = ["llm-chat"]
     quoted = False  # the last thing written is a quotation from QUOTES
     out, prev, prev_tight, blank = [], None, False, False
-    for kind, b in rest:
+    under = None  # the title of a further essay, until its year and author are read
+    for i, (kind, b) in enumerate(rest):
         if kind == "block":
             words = b.text
+            if words and under:
+                if YEAR.match(words) or BYLINE.match(words):
+                    under.append(words)
+                    continue
+                out.append(essay_head(under))
+                prev, prev_tight, blank, under = None, False, False, None
             if not words:
                 blank = True
                 continue
@@ -655,6 +679,9 @@ def convert(path, title):
             while figures and figures[0][0] < (top.page, top.y):
                 out.append(figures.pop(0)[1])
                 prev, prev_tight, blank = None, False, False
+            if heads_essay(rest, i):
+                under = [e.heading_html(b)]
+                continue
             if b.tag.startswith("H"):
                 level = {"H1": 2, "H2": 2, "H3": 3}.get(b.tag, 4)
                 out.append(f"<h{level}>{e.heading_html(b)}</h{level}>")
@@ -779,16 +806,16 @@ def main(site, only, report):
         if "{{" in body or "{%" in body:
             sys.exit(f"{pdf}: the text holds Liquid tags")
         lp = fronts[page]
-        head = {"layout": "essay", "title": title, "base": pdf.stem, "pdf": f"/{pdf.parent.name[1:]}/{pdf.name}",
+        head = {"layout": "essay", "title": front.get("title", title), "base": pdf.stem, "pdf": f"/{pdf.parent.name[1:]}/{pdf.name}",
                 "list": page, "list_title": lp.get("nav_title") or lp["title"], "theme": lp["theme"],
                 "image": lp["image"], "image_alt": lp["image_alt"]}
-        head.update({k: front[k] for k in ("subtitle", "by", "year", "styles") if k in front})
+        head.update({k: front[k] for k in ("by", "year", "styles") if k in front})
         text = "---\n" + "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in head.items()) + "---\n" + body + "\n"
         pdf.with_suffix(".html").write_text(text)
         orphans = [n for n in e.notes if n not in e.sup]
         print(f"{pdf.stem}: {len(body)} characters, {len(e.notes)} notes"
               + (f", NOTES WITHOUT A MARK {orphans}" if orphans else "")
-              + (f", title in the PDF: {front['pdf_title']!r}" if "pdf_title" in front else "")
+              + (f", listed as {title!r}, titled {front['title']!r}" if front.get("title", title) != title else "")
               + ("" if "year" in front else ", no year"))
         if report:
             for t in e.loose:
