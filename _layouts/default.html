@@ -8,8 +8,14 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400{% if page.layout == "essay" %};0,700;1,700{% endif %}&amp;family=Marcellus&amp;family=Chewy&amp;family=Pinyon+Script&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400{% if page.layout == "essay" %};0,700;1,700&amp;family=Cormorant+Garamond:wght@700{% endif %}&amp;family=Marcellus&amp;family=Chewy&amp;family=Pinyon+Script&amp;display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{%- if page.layout == "essay" %}
+  <link rel="stylesheet" href="{{ '/assets/css/essay.css' | relative_url }}">
+  {%- for s in page.styles %}
+  <link rel="stylesheet" href="{{ s | prepend: '/assets/css/' | append: '.css' | relative_url }}">
+  {%- endfor %}
+{%- endif %}
 </head>
 {%- comment -%}
   Every page picks a theme in its front matter (home, media, occult, love,

@@ -20,6 +20,11 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install python-docx pypdf
   instances made with `fonttools varLib.instancer --update-name-table` from the
   Google Fonts variable fonts. Cormorant at weight 600 gives the
   "Cormorant Garamond SemiBold" family that the title uses.
+  This machine also has the variable versions (`~/.local/share/fonts/windows/`),
+  and those are enough for "Cormorant Garamond" and "EB Garamond". They do not
+  provide the "Cormorant Garamond SemiBold" family, which the template and most of
+  the manuscripts name: without `CormorantGaramond-SemiBold.ttf` LibreOffice
+  silently swaps in another font for those titles. Keep that file installed.
 - **Verify:** `pdffonts` should list only the Garamond fonts, apart from rare glyphs
   they lack. `pdfinfo` should give 432 x 648 pts. Look at the rendered pages.
 - **Conventions chosen with the user:**
@@ -73,6 +78,20 @@ After adding or changing a PDF, a title or a list:
 - If a page comes out in a jumbled order, the PDF's tags are scrambled (LibreOffice
   does this to some lists). Add the essay to `BY_POSITION`, and compare the result
   with the source document.
+- **Uniform formatting (user's rule, 2026-12-29):** every essay page looks the same.
+  `assets/css/essay.css` is the common stylesheet. A special kind of essay may add
+  one of its own (`styles:` in the front matter), which only adds and never sets
+  again what essay.css sets. `python tools/check_essay_css.py <built site>` checks
+  that (needs lxml and cssselect). So far there is one: `llm-chat.css`.
+- Titles are Cormorant Garamond bold small capitals, centered, as in the PDFs.
+- An essay that quotes an LLM conversation goes in the script's `CHATS` table: the
+  speaker's name in bold italics on its own line, and an arrow (➤) in place of each
+  emoji before a heading.
+- A set-off quotation gets the bar at its left. In chats that is automatic; in
+  other essays add its first words to `QUOTES` (not for spoken lines in a story).
+- Typed numbers (1. 2. 3.) become real lists.
+- The lists open the page in a new tab with `rel="opener"`, so that "Back to" can
+  close it (`assets/js/essay.js`). Readers set the text width with a slider.
 - `SPLIT` in the script repairs words that Word cut in two ("T he"). A new essay may
   need another entry.
 

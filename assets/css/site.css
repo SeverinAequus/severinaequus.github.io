@@ -196,67 +196,8 @@ img { max-width: 100%; }
 .ptime { font-size: 15px; font-style: normal; font-variant-numeric: tabular-nums; min-width: 3.4em; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .player, .vwrap { animation: none; } }
 
-/* ------------------------------------------------------------------ essay pages */
-
-/* One essay as a page (_layouts/essay.html), in the colors of the list page
-   it belongs to, without that page's moving decorations. */
+/* Essay pages have their own stylesheet, essay.css. */
 .site-nav a[aria-current="true"] { color: var(--nav-current); border-bottom: 1px solid var(--nav-rule); }
-.essay { position: relative; z-index: 1; box-sizing: border-box; max-width: 760px; margin: 0 auto; padding: 40px 40px 96px; }
-.essay-head { margin-bottom: 48px; }
-.essay-up { margin: 0 0 40px; font-size: 18px; }
-.essay h1 { margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(34px, 5vw, 54px); line-height: 1.12; color: var(--heading); text-wrap: balance; overflow-wrap: break-word; }
-.essay-subtitle { margin: 12px 0 0; font-size: 24px; font-style: italic; color: var(--muted); }
-.essay-by { margin: 18px 0 0; color: var(--muted); }
-.essay-year { margin-left: 1em; }
-.essay-get { margin: 4px 0 0; }
-.essay a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.essay-text { font-size: 21px; line-height: 1.62; overflow-wrap: break-word; }
-.essay-text p { margin: 1.1em 0 0; }
-.essay-text p.tight { margin-top: 0; }
-.essay-text > :first-child { margin-top: 0; }
-.essay-text .center { text-align: center; }
-.essay-text .right { text-align: right; }
-.essay-text .indent { margin-left: 1.8em; }
-.essay-text h2, .essay-text h3 { font-family: 'Marcellus', serif; font-weight: 400; line-height: 1.2; color: var(--heading); text-wrap: balance; }
-.essay-text h2 { margin: 2em 0 0; font-size: 32px; }
-.essay-text h3 { margin: 1.9em 0 0; font-size: 23px; }
-.essay-text h2 + p, .essay-text h3 + p { margin-top: .6em; }
-.essay-text ul, .essay-text ol { margin: 1.1em 0 0; padding-left: 1.6em; }
-.essay-text blockquote { margin: 1.1em 0 0; padding-left: 1em; border-left: 2px solid var(--muted); }
-.essay-text li + li { margin-top: .4em; }
-.essay-text li ul, .essay-text li ol { margin-top: .4em; }
-.essay-text hr { width: 120px; margin: 2.2em auto; border: 0; border-top: 1px solid var(--muted); }
-.essay-text sup { font-size: .68em; line-height: 0; }
-.essay-text .note-ref a { padding: 0 .15em; text-decoration: none; }
-.essay-text .note-ref a:hover { text-decoration: underline; }
-.essay-text .table { margin: 1.4em 0 0; overflow-x: auto; }
-.essay-text table { border-collapse: collapse; font-size: 19px; line-height: 1.4; }
-.essay-text th, .essay-text td { padding: 6px 16px; border-bottom: 1px solid var(--row-rule); text-align: left; vertical-align: top; }
-.essay-text th { font-weight: 700; color: var(--heading); }
-.essay-text figure { margin: 1.8em 0 0; text-align: center; }
-.essay-text figure img { height: auto; max-height: 90vh; width: auto; }
-.essay-text .notes { margin-top: 3em; padding-top: .5em; border-top: 1px solid var(--row-rule); font-size: 18px; line-height: 1.5; }
-.essay-text .notes h2 { margin-top: .8em; font-size: 24px; }
-.essay-text .notes ol { padding-left: 2.4em; }
-.essay-text .notes li p { margin: 0; }
-.essay-text .notes li p + p { margin-top: .6em; }
-.essay-text .notes li:target, .essay-text .note-ref a:target { outline: 2px solid var(--focus); outline-offset: 4px; }
-.essay-text .note-back { text-decoration: none; }
-.essay-foot { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--row-rule); }
-/* The two bright pages: the text gets a plain sheet to sit on. */
-.theme-love .essay, .theme-other .essay { margin-top: 24px; margin-bottom: 96px; padding: 40px 56px 56px; background: #FFFFFF; }
-.theme-love .essay { border-radius: 30px; box-shadow: 0 0 0 6px #FFE14D, 0 0 0 12px #FF2E9A, 0 0 0 18px #1FD6FF; --heading: #A3005A; --link: #C8006E; --link-hi: #7A2BFF; --muted: #6E3A8A; }
-.theme-other .essay { background: #FBF9FF; }
-.theme-love .essay h1 { font-family: 'Chewy', cursive; }
-@media (max-width: 860px) { .theme-love .essay, .theme-other .essay { margin-left: 24px; margin-right: 24px; } }
-@media (max-width: 600px) {
-  .essay { padding: 16px 5vw 64px; }
-  .theme-love .essay, .theme-other .essay { padding: 24px 20px 32px; }
-  .theme-love .essay { border-radius: 22px; }
-  .essay-text { font-size: 20px; }
-  .essay-text .indent { margin-left: 1em; }
-  .essay-text th, .essay-text td { padding: 6px 10px; }
-}
 
 /* ------------------------------------------------------------------ other essays page */
 

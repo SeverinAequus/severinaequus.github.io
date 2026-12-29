@@ -6,26 +6,46 @@ layout: default
   tools/essay_pages.py, which writes this front matter:
     title, subtitle, year   what the PDF's title block says (year may be his
                             age, in the childhood chapters)
+    by          the authors, when Severin Aequus is not the only one
+    styles      stylesheets this kind of essay adds to essay.css
     base        the file's base name; its summary is in _data/summaries.yml
     pdf         the PDF of the same essay
     list        the list page that shows it, and list_title, its menu name
     theme, image, image_alt   those of that list page
+
+  The lists open this page in a new tab, so "Back to" closes the tab
+  (essay.js). Without a list page behind it, it is an ordinary link.
 {%- endcomment -%}
+{%- capture links -%}
+    <a class="essay-back" href="{{ page.list | relative_url }}#{{ page.base | slugify }}">Back to {{ page.list_title | escape }}</a>
+    <a href="{{ page.pdf | relative_url }}" download>Download the PDF</a>
+{%- endcapture -%}
+<script>
+  try { if (+localStorage.essayWidth) document.documentElement.style.setProperty('--column', +localStorage.essayWidth + 'px'); } catch (_) {}
+</script>
+<div class="essay-room">
 <article class="essay">
+  <div class="essay-bar">
+    {{ links }}
+  </div>
+  <div class="essay-width" hidden>
+    <label for="essay-width">Text width</label>
+    <input type="range" id="essay-width" min="480" step="10">
+    <button type="button" class="off">Reset</button>
+  </div>
   <header class="essay-head">
-    <p class="essay-up"><a href="{{ page.list | relative_url }}#{{ page.base | slugify }}">Back to {{ page.list_title | escape }}</a></p>
     <h1>{{ page.title | escape }}</h1>
     {%- if page.subtitle %}
     <p class="essay-subtitle">{{ page.subtitle }}</p>
     {%- endif %}
-    <p class="essay-by">Severin Aequus{% if page.year %}<span class="essay-year">{% if page.year.size < 3 %}Age {% endif %}{{ page.year }}</span>{% endif %}</p>
-    <p class="essay-get"><a href="{{ page.pdf | relative_url }}" download>Download the PDF</a></p>
+    <p class="essay-by">{{ page.by | default: "Severin Aequus" | escape }}{% if page.year %} ~&nbsp;{% if page.year.size < 3 %}Age&nbsp;{% endif %}{{ page.year }}{% endif %}</p>
   </header>
   <div class="essay-text">
 {{ content }}
   </div>
-  <footer class="essay-foot">
-    <a href="{{ page.pdf | relative_url }}" download>Download the PDF</a>
-    <a href="{{ page.list | relative_url }}">More from {{ page.list_title | escape }}</a>
+  <footer class="essay-foot essay-bar">
+    {{ links }}
   </footer>
 </article>
+</div>
+<script src="{{ '/assets/js/essay.js' | relative_url }}"></script>

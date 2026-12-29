@@ -45,6 +45,32 @@ FIGURES = {
 # PDFs whose tags are out of order, though the pages look right (LibreOffice does
 # this to some lists). These are read by where the lines sit instead.
 BY_POSITION = {"Endgame_and_The_Cosmic_Equation"}
+# Essays that quote a conversation with an LLM. Their pages add llm-chat.css:
+# the speaker's name gets its own line, an arrow (or an emoji) opens a heading,
+# and a paragraph that is one whole quotation is set apart as a quote.
+CHATS = {"Endgame_and_The_Cosmic_Equation", "Biblical_Infallibility"}
+SPEAKER = re.compile(r"<strong><em>([^<:]{1,40}:)</em>(</strong>)?\s*")
+ARROW = re.compile(r"(?:<\w+>)*(?:➤|[\U0001f000-\U0001faff\u2600-\u27bf]\ufe0f?)(?:</\w+>)*\s*")
+WHOLE = re.compile(r"[\"“][^\"“”]+[\"”]")
+# Quotations in the other essays, by how they begin. Spoken lines in a story
+# also stand between quotation marks, so these can't be told by rule. An
+# attribution below the quotation goes with it.
+QUOTES = {
+    "A_Third_Party_Vote_is_a_Vote_for_the_Boogey_Man": ["A vote for a third party"],
+    "Achieving_Clarity_In_Gender_Studies": ["Pessimism may be"],
+    "Addiction": ["Reality is just a crutch"],
+    "Anonymity_and_Accountability": ["Joe's stalking you"],
+    "Asserting_the_Intellect_Over_Emotions": ["You can't choose who"],
+    "Mastering_The_Fine_Arts_of_Apathy_and_Compassion": ["But I don't have any spare"],
+    "Money_Is_a_Disease": ["But without money", "But if everything is just free"],
+    "Ontological_Analysis_of_Divinity": ["There is no god but man"],
+    "Perspectives_on_Sex_Work": ["More thoughts on sex work", "The repression of healthy"],
+    "Portrait_of_Panoptic_Spiritual_Misanthropy": ["But my life is going"],
+    "Revelations_17": ["Babylon hath been", "Five have fallen"],
+    "The_Pleasure_Principle": ["Hypothetical: Lon Milo"],
+    "To_Serve_and_Desecrate": ["Double your pleasure"],
+    "You_Are_All_Insane": ["OK, theory and psychobabble", "You are currently a member", "Also, while I fully"],
+}
 PARA = "\x1e"  # a new paragraph inside one tag
 FLAGS = pymupdf.TEXT_COLLECT_STRUCTURE | pymupdf.TEXT_PRESERVE_WHITESPACE
 # Characters of the Symbol and Wingdings fonts, which come out as private codes.
@@ -55,7 +81,7 @@ LABEL = re.compile(r"^\s*\(?(\d{1,3}|[A-Za-z]|[ivxlc]+)[.)]\s*")
 SPLIT = re.compile(r"\b(T|C|t|Th) (he|here|hat[’']s|hina|ruth|IME|ONCLUSION|ey)\b|(?<=n) (?=[’']t\b)()()")
 HEBREW = re.compile(r"[\u0590-\u05ff]+(?:[ /]+[\u0590-\u05ff]+)*")
 # What the title block may hold besides the title.
-BYLINE = re.compile(r"^(by\s+)?severin aequus$", re.I)
+BYLINE = re.compile(r"^(by\s+)?severin aequus( and .{2,30})?$", re.I)
 # A year; the childhood chapters give his age instead.
 YEAR = re.compile(r"^(\d{4})(\s*[-–]\s*\d{4})?$|^\d{1,2}$")
 
@@ -519,6 +545,40 @@ def bullets(s):
     return "<ul>\n" + "".join(f"<li>{x}</li>\n" for x in items) + "</ul>"
 
 
+def numbered(out):
+    """Paragraphs with typed numbers (1. 2. 3.) as lists like all the others.
+    A paragraph without a number belongs to the item above it when it is
+    indented, or when the next number comes within a few paragraphs."""
+    item = re.compile(r"<p[^>]*>(\d+)\. (.*)</p>", re.S)
+    new, i = [], 0
+
+    def goes_on(j, n):
+        for x in out[j:j + 5]:
+            m = item.fullmatch(x)
+            if m or not x.startswith("<p"):
+                return bool(m) and int(m.group(1)) == n
+        return False
+
+    while i < len(out):
+        items, j = [], i
+        while j < len(out):
+            m = item.fullmatch(out[j])
+            if m and int(m.group(1)) == len(items) + 1:
+                items.append([m.group(2)])
+            elif items and not m and (re.match(r'<p class="indent', out[j]) or goes_on(j, len(items) + 1)):
+                items[-1].append(re.sub(r"^<p[^>]*>|</p>$", "", out[j]))
+            else:
+                break
+            j += 1
+        if len(items) > 1:
+            new.append("<ol>\n" + "".join("<li>" + (x[0] if len(x) == 1 else "".join(f"<p>{y}</p>" for y in x)) + "</li>\n" for x in items) + "</ol>")
+            i = j
+        else:
+            new.append(out[i])
+            i += 1
+    return new
+
+
 def pictures(path):
     """Save the PDF's figures in assets/img/essays; return where each one
     sits (page, height) and its HTML."""
@@ -573,12 +633,17 @@ def convert(path, title):
         elif YEAR.match(words):
             front["year"] = words
         elif BYLINE.match(words):
-            pass
+            if BYLINE.match(words).group(2):
+                front["by"] = words
         else:
             break
         taken.append(k)
     rest = items[k:] if taken else items
 
+    chat, quotes = path.stem in CHATS, [norm(q) for q in QUOTES.get(path.stem, [])]
+    if chat:
+        front["styles"] = ["llm-chat"]
+    quoted = False  # the last thing written is a quotation from QUOTES
     out, prev, prev_tight, blank = [], None, False, False
     for kind, b in rest:
         if kind == "block":
@@ -603,6 +668,18 @@ def convert(path, title):
                 out.append("<blockquote>" + "".join(f"<p>{x.strip()}</p>" for x in e.inline(b).split(PARA)) + "</blockquote>")
                 prev, prev_tight, blank = None, False, False
                 continue
+            hit = next((q for q in quotes if norm(words).startswith(q)), None)
+            if hit or quoted and re.match(r"[-–—]{1,2} ?\S.{,40}$", words):
+                if hit:
+                    quotes.remove(hit)
+                body = f'<p{"" if hit else ' class="tight"'}>{e.inline(b)}</p>'
+                if quoted:
+                    out[-1] = out[-1].replace("</blockquote>", body + "</blockquote>")
+                else:
+                    out.append(f"<blockquote>{body}</blockquote>")
+                prev, prev_tight, blank, quoted = None, False, False, True
+                continue
+            quoted = False
             cls = []
             where = e.place(b)
             if where:
@@ -612,6 +689,21 @@ def convert(path, title):
             if tight:
                 cls.append("tight")
             s = e.inline(b)
+            if chat:
+                m = SPEAKER.match(s)
+                if m:
+                    out.append(f'<p class="speaker">{m.group(1)}</p>')
+                    s = ("" if m.group(2) else "<strong>") + s[m.end():]
+                    cls = []
+                if ARROW.match(s):
+                    text = re.sub(r"</?strong>", "", s[ARROW.match(s).end():])
+                    out.append(f'<p class="arrow">➤ {text}</p>')
+                    s = ""
+                elif WHOLE.fullmatch(re.sub(r"<[^>]+>", "", s)):
+                    out.append(f"<blockquote><p>{s}</p></blockquote>")
+                    s = ""
+                if not s:
+                    prev, prev_tight, blank = None, False, False
             if s:
                 attr = f' class="{" ".join(cls)}"' if cls else ""
                 for x in filter(None, (x.strip() for x in s.split(PARA))):
@@ -626,6 +718,7 @@ def convert(path, title):
                         out.append(typed or f"<p{attr}>{x}</p>")
                 prev, prev_tight, blank = b, tight, False
         elif kind == "list":
+            quoted = False
             its = [i for i in b if i[1].text or i[2]]
             if its:
                 out.append(list_html(its, e))
@@ -645,7 +738,9 @@ def convert(path, title):
             rows = [x.replace("</tr>", "<td></td>" * (wide - x.count("</td>") - x.count("</th>")) + "</tr>") for x in rows]
             out.append('<div class="table"><table>\n' + "\n".join(rows) + "\n</table></div>")
             prev, prev_tight, blank = None, False, False
-    out += [f for _, f in figures]
+    out = numbered(out) + [f for _, f in figures]
+    if quotes:
+        sys.exit(f"{path}: quotation not found: {quotes}")
     if e.notes:
         s = '<section class="notes" aria-labelledby="notes">\n<h2 id="notes">Notes</h2>\n<ol>\n'
         for n, paras in e.notes.items():
@@ -687,7 +782,7 @@ def main(site, only, report):
         head = {"layout": "essay", "title": title, "base": pdf.stem, "pdf": f"/{pdf.parent.name[1:]}/{pdf.name}",
                 "list": page, "list_title": lp.get("nav_title") or lp["title"], "theme": lp["theme"],
                 "image": lp["image"], "image_alt": lp["image_alt"]}
-        head.update({k: front[k] for k in ("subtitle", "year") if k in front})
+        head.update({k: front[k] for k in ("subtitle", "by", "year", "styles") if k in front})
         text = "---\n" + "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in head.items()) + "---\n" + body + "\n"
         pdf.with_suffix(".html").write_text(text)
         orphans = [n for n in e.notes if n not in e.sup]

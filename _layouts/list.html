@@ -5,7 +5,8 @@ layout: default
   Shared layout for list pages. It lists the .md, .pdf and .txt files in a
   collection directory, one entry per base name, when the site is built. An
   essay that also has a page of its own (<name>.html, made from the PDF by
-  tools/essay_pages.py) gets a Web link to it. When
+  tools/essay_pages.py) gets a Web link to it, in a new tab; rel="opener" is
+  what lets that page's "Back to" link close the tab (essay.js). When
   several formats share a base name, only the best one is linked: .md (opens
   as a page here), then .pdf, then .txt.
 
@@ -64,7 +65,7 @@ layout: default
       <a class="entry-title" href="{{ url }}"{{ tgt }}>{{ title | escape }}</a>
       <button type="button" class="entry-copy" title="Copy link to this essay" aria-label="Copy link to {{ title | escape }}" hidden><svg viewBox="0 0 24 24" width="0.8em" height="0.8em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
       <span class="entry-leader" aria-hidden="true"></span>
-      <span class="entry-actions"><a href="{{ url }}"{{ tgt }}>Read</a>{% if web %}<a href="{{ web }}" aria-label="Web page of {{ title | escape }}">Web</a>{% endif %}</span>
+      <span class="entry-actions"><a href="{{ url }}"{{ tgt }}>Read</a>{% if web %}<a href="{{ web }}" target="_blank" rel="opener" aria-label="Web page of {{ title | escape }}">Web</a>{% endif %}</span>
     </div>
     {%- if summary %}
     <p class="entry-summary" id="{{ id }}-summary">{{ summary | escape }}</p>
@@ -103,7 +104,7 @@ layout: default
   {%- else %}
   Read opens the {{ page.noun_one | default: "essay" }} in a new tab{% if has_md %}, or as a page on this site{% endif %}.
   {%- endif %}
-  {%- if has_web %} Web opens it as a page on this site.{% endif %}
+  {%- if has_web %} Web opens it as a page in a new tab.{% endif %}
   Listen and Watch play right here, under the title.
 </p>
 </div>

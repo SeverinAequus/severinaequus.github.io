@@ -1,0 +1,105 @@
+/*
+  The common stylesheet for every essay's web page (_layouts/essay.html).
+  site.css comes first and gives the page its colors, header and footer.
+
+  A special kind of essay adds a stylesheet of its own, after this one, by
+  naming it in the page's front matter: styles: ["llm-chat"]. Those only add
+  to what is here. They never set again something this file already sets
+  (tools/check_essay_css.py looks for that).
+*/
+
+/* ------------------------------------------------------------------ colors of the sheet */
+
+/* The two bright themes put the text on a plain sheet. Only values are set
+   here; the rules below use them. */
+.theme-other { --sheet: #FBF9FF; --sheet-top: 24px; --sheet-side: 24px; --sheet-bottom: 96px; }
+.theme-love { --sheet: #FFFFFF; --sheet-top: 42px; --sheet-side: 24px; --sheet-bottom: 96px; --sheet-radius: 30px; --sheet-ring: 0 0 0 6px #FFE14D, 0 0 0 12px #FF2E9A, 0 0 0 18px #1FD6FF; }
+.theme-love .essay { --heading: #A3005A; --link: #C8006E; --link-hi: #7A2BFF; --muted: #6E3A8A; }
+
+/* ------------------------------------------------------------------ the column */
+
+/* --column is the width the reader picked with the slider (essay.js). It may
+   be wider than the screen; then the page scrolls sideways, while the menu
+   and the slider stay in view. */
+.page { overflow-x: visible; min-width: var(--column, 0); }
+.site-header { left: 0; box-sizing: border-box; width: 100%; max-width: 100vw; position: sticky; }
+.essay-room { padding: var(--sheet-top, 0) var(--sheet-side, 0) var(--sheet-bottom, 0); }
+.essay { --pad: 48px; position: relative; z-index: 1; box-sizing: border-box; width: var(--column, min(760px, 100%)); margin: 0 auto; padding: 32px var(--pad) 72px; background: var(--sheet, none); border-radius: var(--sheet-radius, 0); box-shadow: var(--sheet-ring, none); }
+.essay a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* ------------------------------------------------------------------ links and width control */
+
+.essay-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; font-size: 18px; }
+.essay-width { --side: calc(var(--pad) + var(--sheet-side, 0px)); position: sticky; left: var(--side); display: flex; justify-content: center; align-items: center; gap: 14px; box-sizing: border-box; width: min(100%, 100vw - 2 * var(--side)); margin-top: 18px; font-size: 17px; color: var(--muted); }
+.essay-width[hidden] { display: none; }
+.essay-width input { width: 220px; margin: 0; accent-color: var(--accent); cursor: ew-resize; }
+.essay-width button { padding: 0; border: 0; background: none; font: inherit; color: var(--link); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.essay-width button.off { visibility: hidden; }
+
+/* ------------------------------------------------------------------ title block */
+
+.essay-head { margin: 56px 0 48px; text-align: center; }
+.essay h1, .essay-text h2 { font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif; font-weight: 700; font-variant-caps: small-caps; line-height: 1.12; color: var(--heading); text-align: center; text-wrap: balance; }
+.essay h1 { margin: 0; font-size: clamp(38px, 5vw, 58px); overflow-wrap: break-word; }
+.essay-subtitle { margin: 10px 0 0; font-size: 24px; font-style: italic; color: var(--muted); }
+.essay-by { margin: 14px 0 0; color: var(--muted); }
+
+/* ------------------------------------------------------------------ text */
+
+.essay-text { font-size: 21px; line-height: 1.62; overflow-wrap: break-word; }
+.essay-text p { margin: 1.1em 0 0; }
+.essay-text p.tight { margin-top: 0; }
+.essay-text > :first-child { margin-top: 0; }
+.essay-text .center { text-align: center; }
+.essay-text .right { text-align: right; }
+.essay-text .indent { margin-left: 1.8em; }
+.essay-text h2 { margin: 1.8em 0 0; font-size: 34px; }
+.essay-text h3 { margin: 1.9em 0 0; font-size: 21px; font-weight: 700; line-height: 1.3; color: var(--heading); text-wrap: balance; }
+.essay-text h2 + p, .essay-text h3 + p { margin-top: .6em; }
+.essay-text ul, .essay-text ol { margin: 1.1em 0 0; padding-left: 1.6em; }
+.essay-text li + li { margin-top: .4em; }
+.essay-text li > p { margin: 0; }
+.essay-text li > p + p { margin-top: .4em; }
+.essay-text li ul, .essay-text li ol { margin-top: .4em; }
+.essay-text hr { width: 120px; margin: 2.2em auto; border: 0; border-top: 1px solid var(--muted); }
+.essay-text sup { font-size: .68em; line-height: 0; }
+
+/* Someone's words, set apart from the text. */
+.essay-text blockquote { margin: 1.1em 0 0; padding-left: 1em; border-left: 3px solid var(--accent); }
+
+/* ------------------------------------------------------------------ tables and pictures */
+
+.essay-text .table { margin: 1.4em 0 0; overflow-x: auto; }
+.essay-text table { border-collapse: collapse; font-size: 19px; line-height: 1.4; }
+.essay-text th, .essay-text td { padding: 6px 16px; border-bottom: 1px solid var(--row-rule); text-align: left; vertical-align: top; }
+.essay-text th { font-weight: 700; color: var(--heading); }
+.essay-text figure { margin: 1.8em 0 0; text-align: center; }
+.essay-text figure img { height: auto; max-height: 90vh; width: auto; }
+
+/* ------------------------------------------------------------------ notes */
+
+.essay-text .note-ref a { padding: 0 .15em; text-decoration: none; }
+.essay-text .note-ref a:hover { text-decoration: underline; }
+.essay-text .notes { margin-top: 3em; padding-top: .5em; border-top: 1px solid var(--row-rule); font-size: 18px; line-height: 1.5; }
+.essay-text .notes h2 { margin-top: .8em; font-size: 26px; }
+.essay-text .notes ol { padding-left: 2.4em; }
+.essay-text .notes li p { margin: 0; }
+.essay-text .notes li p + p { margin-top: .6em; }
+.essay-text .notes li:target, .essay-text .note-ref a:target { outline: 2px solid var(--focus); outline-offset: 4px; }
+.essay-text .note-back { text-decoration: none; }
+
+.essay-foot { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--row-rule); }
+
+/* ------------------------------------------------------------------ phones */
+
+/* The text already fills the screen, so there is no width to pick. */
+@media (max-width: 700px) {
+  .page { min-width: 0; }
+  .essay { --pad: 5vw; width: auto; padding-top: 16px; padding-bottom: 48px; }
+  .essay-width { display: none; }
+  .essay-bar { column-gap: 12px; font-size: 16px; }
+  .essay-head { margin: 40px 0 36px; }
+  .essay-text { font-size: 20px; }
+  .essay-text .indent { margin-left: 1em; }
+  .essay-text th, .essay-text td { padding: 6px 10px; }
+}

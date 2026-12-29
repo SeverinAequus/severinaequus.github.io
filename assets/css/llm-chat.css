@@ -1,0 +1,10 @@
+/*
+  Essays that quote a conversation with an LLM. Adds to essay.css and changes
+  nothing in it. tools/essay_pages.py marks the lines (its CHATS table).
+*/
+
+/* Who is speaking, on a line of its own. */
+.speaker { font-weight: 700; font-style: italic; }
+
+/* The arrow that stands in for the emoji an LLM puts before its headings. */
+.arrow { padding-left: 2.2em; text-indent: -1.3em; font-weight: 700; }
