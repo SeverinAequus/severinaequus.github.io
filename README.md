@@ -6,9 +6,9 @@ Source for [scientific-illuminism.org](https://scientific-illuminism.org/), the 
 
 | Path | What it is |
 | --- | --- |
-| `_home/`, `_books/`, `_media/`, `_occult/`, `_extra/`, `_other/`, `_bio/`, `_youtube/` | The subpages. Each one is a Jekyll collection: a directory named `_<name>` with an `index.html`, published at `/<name>/` (the home page at `/`). The exception is the Relationship page: it lives in `_extra/` and is published at `/relationships/`, while its PDFs stay at `/extra/`. The old page address, `/extra/`, redirects. |
+| `_home/`, `_books/`, `_media/`, `_occult/`, `_extra/`, `_other/`, `_bio/`, `_youtube/` | The subpages. Each one is a Jekyll collection: a directory named `_<name>` with an `index.html`, published at `/<name>/` (the home page at `/`). There are two exceptions. The Relationship page lives in `_extra/` and is published at `/relationships/`, and the Selected Chapters page lives in `_media/` and is published at `/selections/`. Their essays stay at `/extra/` and `/media/`. The old page addresses, `/extra/` and `/media/`, redirect. |
 | `_layouts/default.html` | The frame around every page: the header and menu, the license footer, the page-transition veil, and the page's theme. |
-| `_layouts/list.html` | The shared layout for list subpages (Media, Occult, Relationship, Other, Autobiography). |
+| `_layouts/list.html` | The shared layout for list subpages (Selected Chapters, Occult, Relationship, Other, Autobiography). |
 | `_includes/` | Page decorations (the Relationship page's hearts and unicorn, the Autobiography page's embers) and the 3D spine of Liber Luminis on the home page. |
 | `_includes/meta.html` | Everything in each page's `<head>` that describes it: title, description (the page's `summary:`), canonical https address, link-preview picture (`image:`, `image_alt:`), and schema.org structured data for the site, the author, the page and the two books. |
 | `_includes/list-records.html` | Collects a list page's entries; shared by `_layouts/list.html` and `llms.txt`. |
@@ -35,13 +35,14 @@ Each subpage's `index.html` starts with front matter like this:
 
 ```yaml
 ---
-title: Excerpts and Media   # page title
-nav_title: Media            # menu label (defaults to title)
+title: Selected Chapters    # page title
+nav_title: Chapters         # menu label (defaults to title)
 nav_order: 3                # position in the menu; leave out to keep the page out of the menu
-permalink: /media/          # URL
+permalink: /selections/     # URL
+redirect_from: /media/      # an old address that should still work
 layout: list                # only for list subpages
 theme: media                # home, media, occult, love, other, athanore or video
-summary: Excerpts from …    # one line shown under "On This Site" on the home page
+summary: Passages from …    # one line shown under "On This Site" on the home page
 ---
 ```
 

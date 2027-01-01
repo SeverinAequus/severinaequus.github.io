@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut the home page bookshelf picture into a base and one image per book.
 
-    python3 tools/slice_bookshelf.py ~/Downloads/bookshelf-new.png assets/img/shelf
+    python3 tools/slice_bookshelf.py ~/Downloads/bookshelf-selected-chapters.png assets/img/shelf
 
 Writes base.jpg (the wall, shelf and leaning book, with the six books painted
 out) and one <key>.webp per book (the book alone, on transparency). Each book

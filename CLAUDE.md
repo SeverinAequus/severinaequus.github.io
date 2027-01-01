@@ -20,11 +20,13 @@ python3 -m venv /tmp/venv && /tmp/venv/bin/pip install python-docx pypdf
   instances made with `fonttools varLib.instancer --update-name-table` from the
   Google Fonts variable fonts. Cormorant at weight 600 gives the
   "Cormorant Garamond SemiBold" family that the title uses.
-  This machine also has the variable versions (`~/.local/share/fonts/windows/`),
-  and those are enough for "Cormorant Garamond" and "EB Garamond". They do not
-  provide the "Cormorant Garamond SemiBold" family, which the template and most of
-  the manuscripts name: without `CormorantGaramond-SemiBold.ttf` LibreOffice
-  silently swaps in another font for those titles. Keep that file installed.
+  Install all of them, even where the variable versions are installed too (this
+  machine has those in `~/.local/share/fonts/windows/`). LibreOffice lists the
+  variable Cormorant only as "Cormorant Garamond Light", so without the static files
+  "Cormorant Garamond" shows in italics in its font box, as a missing font, and
+  "Cormorant Garamond SemiBold" is silently swapped for another font. The extra
+  entries in the font list are fine with the user. Restart LibreOffice after
+  installing fonts.
 - **Verify:** `pdffonts` should list only the Garamond fonts, apart from rare glyphs
   they lack. `pdfinfo` should give 432 x 648 pts. Look at the rendered pages.
 - **Conventions chosen with the user:**
